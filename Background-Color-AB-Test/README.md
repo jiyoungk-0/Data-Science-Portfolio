@@ -90,7 +90,7 @@ On average both groups viewed about the same number of pages for about the same 
 | 244–346 | 5.3% | 14.9% |
 | 347–449 | 5.8% | 13.0% |
 
-B converts about 2–3 times as often in every band. In a logistic regression that includes page views and time on site, the background effect stays significant (p < 0.001), while page views and time on site show no link to conversion. In other words, even when the number of pages viewed and the time on site are the same, the black background group converts more.
+B converts about 2–3 times as often in every band. In a logistic regression that includes page views and time on site, the background effect stays significant (p < 0.001), while page views and time on site show no link to conversion. In other words, even with the same page views and time on site, the black background group converts more.
 
 ## Result and recommendation
 
