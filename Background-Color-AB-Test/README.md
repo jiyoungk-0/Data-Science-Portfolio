@@ -8,6 +8,7 @@ Tested whether changing a website's background from white to black changes the c
 
 - The black background raised conversion from **5.4% to 14.1%** (+8.7 pp, statistically significant).
 - The effect held on desktop and mobile and in every region.
+- **Conclusion:** switch to the black background. Because the data is synthetic, run one more test on real traffic before a full rollout.
 
 ## Data
 

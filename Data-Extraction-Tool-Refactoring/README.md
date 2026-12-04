@@ -6,6 +6,10 @@
 
 Restructured a data extraction tool with hard-coded, per-model queries so that new models are picked up without code changes.
 
+- A new model is one line in the config file and is picked up automatically.
+- A test comparing the old and new code shows the output is exactly the same.
+- **Conclusion:** the tool no longer needs code changes as models are added, and the new version can replace the old one safely.
+
 This is a small rebuild, on synthetic data, of work I did on an internal tool. The real code and data cannot be shared, so every table and name here is made up.
 
 ## The problem
