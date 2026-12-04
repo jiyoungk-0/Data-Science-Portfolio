@@ -1,18 +1,21 @@
 [English](README.md) | [한국어](README.ko.md)
 
-# Website Background Colour A/B Test
+# Online Store Background Colour A/B Test
 
 ## Summary
 
-Tested whether changing a website's background from white to black changes the conversion rate.
+Tested whether changing an online store's site-wide background from white to black changes the purchase conversion rate.
 
-- The black background raised conversion from **5.4% to 14.1%** (+8.7 pp, statistically significant).
+- The black background raised purchase conversion from **5.4% to 14.1%** (+8.7 pp, statistically significant).
 - The effect held on desktop and mobile and in every region.
-- **Conclusion:** on conversion alone, the black background is clearly better. But this looks at one factor and one outcome, so the decision should also weigh order value, bounce rate and return visits.
+- Page views and time on site were the same in both groups. The black background did not make shoppers stay longer; it turned the same visits into more purchases.
+- **Conclusion:** on purchase conversion alone, the black background is clearly better. But this looks at one factor and one outcome, so order value and repeat purchase rate should be checked before deciding.
 
 ## Data
 
 [AB Testing Practice](https://www.kaggle.com/datasets/adarsh0806/ab-testing-practice) (Kaggle, 2024). Synthetic data, 5,000 users.
+
+**Assumption:** the data does not say what kind of site this is or what counts as a conversion. This analysis treats it as a site-wide background change on an **online store**, and reads conversion as a **purchase**.
 
 | Column | Description |
 |---|---|
@@ -20,7 +23,7 @@ Tested whether changing a website's background from white to black changes the c
 | `Group` | A: white background (control) / B: black background (variant) |
 | `Page Views` | Pages viewed in the session |
 | `Time Spent` | Seconds on the site |
-| `Conversion` | Converted or not (Yes/No) |
+| `Conversion` | Converted or not (Yes/No); treated here as purchased or not |
 | `Device` | Mobile / Desktop |
 | `Location` | UK region (England, Scotland, Wales, Northern Ireland) |
 
@@ -28,7 +31,7 @@ Tested whether changing a website's background from white to black changes the c
 
 ### 1. Were the groups split evenly?
 
-If one group happened to get more of a certain kind of user, a difference in conversion could come from who was in the group rather than from the colour. So I first compared the device and region mix of the two groups.
+If one group happened to get more of a certain kind of shopper, a difference in conversion could come from who was in the group rather than from the colour. So I first compared the device and region mix of the two groups.
 
 | | A | B |
 |---|---|---|
@@ -40,7 +43,7 @@ If one group happened to get more of a certain kind of user, a difference in con
 
 The groups are similar. The mobile share differs by about 3 pp, but as the device results below show, B converts about equally better on desktop and on mobile separately, so this does not change the conclusion.
 
-### 2. Conversion rate and significance
+### 2. Purchase conversion and significance
 
 A two-proportion test (`prop.test`) gives a difference of 8.7 pp with a 95% confidence interval of 7.0 to 10.3 pp. Even the low end of that interval is a large lift over the 5.4% baseline.
 
@@ -64,32 +67,43 @@ Mobile shows a slightly larger lift, but a logistic regression with a `Group × 
 
 B converts better in every region.
 
+### 5. Did browsing change too?
+
+| | A | B | Difference |
+|---|---|---|---|
+| Avg page views | 7.6 | 7.5 | Not significant (p = 0.44) |
+| Avg time on site (s) | 242 | 243 | Not significant (p = 0.64) |
+
+Both groups viewed about the same number of pages for about the same time. The black background did not make people browse more; it seems to have helped them decide to buy within the same visit, perhaps because products or the buy button stood out more.
+
 ## Result and recommendation
 
 | | A (white) | B (black) |
 |---|---|---|
-| Users | 2,519 | 2,481 |
-| Conversions | 136 | 349 |
-| Conversion rate | 5.4% | 14.1% |
+| Shoppers | 2,519 | 2,481 |
+| Purchases | 136 | 349 |
+| Purchase conversion | 5.4% | 14.1% |
 
-- The black background raised the conversion rate by **8.7 percentage points** (95% CI: 7.0 to 10.3 pp), about **2.6 times** the white version.
-- The difference is statistically significant (two-proportion test, p < 2.2e-16).
-- In practical terms: about **870 more conversions per 10,000 visitors**.
-- The effect held in every segment checked: desktop and mobile, and all four UK regions.
+- The black background raised purchase conversion by **8.7 percentage points** (95% CI: 7.0 to 10.3 pp), about **2.6 times** the white version.
+- That is about **870 more purchases per 10,000 visitors**.
+- The effect pointed the same way for every device and region.
+- Page views and time on site did not change.
 
-**Recommendation:** on conversion, the black background wins. But this analysis looks at a single factor, the background colour, and a single outcome, conversion, which is not enough on its own to change a design. These would make the decision clearer:
+**Recommendation:** on purchase conversion, the black background wins. But this analysis looks at a single factor, the background colour, and a single outcome, purchase, which is not enough on its own to redesign the site. These would make the decision clearer:
 
-- **Order value and revenue:** more conversions with smaller orders could leave revenue flat.
-- **Bounce rate and return visits:** a dark background can tire the eyes and keep some users from coming back.
-- **A longer period:** to tell a short-lived novelty effect from a lasting one.
-- **Other UI elements:** text and button colours that change with the background should be tested separately.
+- **Average order value:** more purchases with smaller baskets could leave revenue flat.
+- **Repeat purchase rate (retention):** whether first-time buyers come back shows the long-term effect.
+- **Cart abandonment rate:** whether fewer people leave items in the cart shows which step of the funnel the colour affects.
+- **By acquisition channel:** whether the effect differs for shoppers from ads, search or social shows where marketing spend works best.
+- **New vs returning customers:** whether the effect holds for existing customers as well as first-time visitors.
 
-![Conversion rate by group](assets/conversion_rate_by_group.png)
+![Purchase conversion by group](assets/conversion_rate_by_group.png)
 
 ## Limitations
 
-- Only the background colour and conversion are covered. Revenue, bounce rate and return visits are not in the data.
-- This is a Kaggle practice dataset, so the size of the effect may differ on a real service.
+- The data does not define the site or the conversion, so this analysis assumes an online store and a purchase.
+- Only the background colour and purchase are covered. Order value, repeat purchases and acquisition channel are not in the data.
+- This is a Kaggle practice dataset, so the size of the effect may differ on a real store.
 
 ## How to run
 
