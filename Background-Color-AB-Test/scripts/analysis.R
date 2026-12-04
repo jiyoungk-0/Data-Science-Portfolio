@@ -42,7 +42,7 @@ p <- ggplot(by_group, aes(x = Group, y = Rate, fill = Group)) +
   scale_x_discrete(labels = c(A = "A (white)", B = "B (black)")) +
   labs(title = "Conversion rate by group", x = NULL, y = "Conversion rate") +
   theme_minimal()
-ggsave("assets/bargraph.png", p, width = 5, height = 4, dpi = 150)
+ggsave("assets/bargraph.png", p, width = 5, height = 4, dpi = 150, bg = "white")
 
 # 4. By device: is the effect the same on desktop and mobile? ---------------
 by_device <- ab %>%
