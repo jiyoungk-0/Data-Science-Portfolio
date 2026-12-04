@@ -4,10 +4,10 @@
 
 ## Summary
 
-Tested whether changing an online store's background from white to black changes how users behave. The dataset's original question was "do people stay longer and view more pages with a black background?"
+Tested whether changing an online store's background from white to black changes how users behave. The dataset description frames the question as whether time on site and page views increase, and states the end goal as more conversions, such as purchases or sign-ups. So this analysis checks time on site, page views and conversion.
 
-- Contrary to that hypothesis, page views and time on site were the same in both groups.
-- Instead, purchase conversion rose from **5.4% to 14.1%** (+8.7 pp, statistically significant), on desktop and mobile and in every region.
+- Page views and time on site were the same in both groups.
+- But purchase conversion, the end goal, rose from **5.4% to 14.1%** (+8.7 pp, statistically significant), on desktop and mobile and in every region.
 - Among people with similar page views and time on site, the black background group still converted about 2–3 times as often.
 - **Conclusion:** on purchase conversion, the black background is clearly better. But the data only has page views, time on site and conversion, so metrics it does not include, such as revenue and return visits, should be checked before deciding.
 
@@ -57,14 +57,14 @@ If one group happened to get more of a certain kind of user, a difference in res
 
 The groups are similar. The mobile share differs by about 3 pp, but as the device results below show, B converts about equally better on desktop and on mobile separately, so this does not change the conclusion.
 
-### 3. The original question: did people stay longer and view more?
+### 3. Did time on site and page views increase?
 
 | | A | B | Difference |
 |---|---|---|---|
 | Avg page views | 7.6 | 7.5 | Not significant (p = 0.44) |
 | Avg time on site (s) | 242 | 243 | Not significant (p = 0.64) |
 
-Average page views and time on site did not differ between groups (t-test), so the original hypothesis, "a black background makes people stay longer and view more", is not supported.
+Average page views and time on site did not differ between groups (t-test). The black background did not make users stay longer or view more pages.
 
 ### 4. Purchase conversion
 
