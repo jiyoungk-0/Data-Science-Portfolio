@@ -4,80 +4,36 @@
 
 ## Summary
 
-Restructured a data extraction tool with hard-coded, per-model queries so that new models are picked up without code changes.
+Restructured hard-coded, per-model queries so that new models are picked up without code changes.
 
-- A new model is one line in the config file and is picked up automatically.
-- A test comparing the old and new code shows the output is exactly the same.
+- A new model is added through the config file and picked up automatically.
+- A test comparing the old and new code shows the output stays the same.
 - **Conclusion:** the tool no longer needs code changes as models are added, and the new version can replace the old one safely.
 
-This is a small rebuild, on synthetic data, of work I did on an internal tool. The real code and data cannot be shared, so every table and name here is made up.
+This is a small rebuild, on synthetic data, of an improvement I made to an internal tool at work. The real code and data cannot be shared, so every table and name here is made up.
 
 ## The problem
 
-Every detection model had its own hard-coded query.
-
-- Each model adds a different set of extra columns.
-- Adding or removing a model meant editing `if` branches in several places.
-- Which model applied to which game was scattered through the code.
-
-[`before/extract_hardcoded.py`](before/extract_hardcoded.py) reproduces that approach.
+Each model had its own hard-coded query, so adding or removing a model meant editing the code in several places. [`before/extract_hardcoded.py`](before/extract_hardcoded.py) reproduces that approach.
 
 ## The fix
 
-All the differences between models live in one config file, and the code builds the SQL from it.
+What differs between models now lives in one config file ([`models.json`](models.json)), and the code ([`extract.py`](extract.py)) builds the SQL from it. Adding a model means changing the config, not the code.
 
-```json
-"model_b": {
-  "table": "model_b_result",
-  "user_col": "uid",
-  "time_col": "event_time_utc",
-  "extra_cols": ["rule_id"],
-  "games": ["game_a", "game_b"]
-}
-```
+## Verification
 
-```python
-def build_query(name, cfg):
-    extras = "".join(f", {c}" for c in cfg["extra_cols"])
-    return (
-        f"SELECT game, {cfg['user_col']} AS user_id, {cfg['time_col']} AS detected_at, "
-        f"'{name}' AS model{extras} "
-        f"FROM {cfg['table']} "
-        f"WHERE game = ? AND {cfg['time_col']} >= ? AND {cfg['time_col']} < ?"
-    )
-```
-
-[`extract.py`](extract.py) stays the same no matter how many models are added.
-
-## Result
-
-- **Adding or removing a model no longer touches the code.** It is one entry in [`models.json`](models.json).
-- **Same output, verified.** A test compares the old and new versions across 56 combinations of game, time zone, AND/OR mode and model selection. All 56 match.
-
-Run the test:
+The old and new code are run under many conditions and their outputs compared.
 
 ```bash
 python -m unittest discover tests
-# 56 cases matched
 ```
 
 ## How to run
 
 ```bash
 pip install -r requirements.txt
-python make_sample_data.py          # creates data/sample.db
-python extract.py --game game_a --start 2026-01-05 --end 2026-01-20 \
-    --models model_a model_b model_c --mode or --tz KST --out result.xlsx
+python make_sample_data.py      # create synthetic data
+python extract.py --help        # see usage
 ```
-
-## Files
-
-| File | What it is |
-| --- | --- |
-| `models.json` | Table, columns and games for each model |
-| `extract.py` | Config-driven extraction (after) |
-| `before/extract_hardcoded.py` | Hard-coded extraction (before, for comparison) |
-| `tests/test_parity.py` | Compares before and after |
-| `make_sample_data.py` | Creates the synthetic data |
 
 Python, SQL (SQLite), pandas
