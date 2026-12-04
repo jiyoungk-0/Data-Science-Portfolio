@@ -13,6 +13,8 @@
 
 [Sample Superstore dataset](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) (Kaggle). 주문 항목 9,994건, 주문 5,009건, 2014년 1월–2017년 12월.
 
+이익은 데이터의 `Profit` 컬럼을 그대로 썼습니다. 데이터에 원가나 배송비 컬럼은 없어서, 이익에 어떤 비용이 반영됐는지는 알 수 없습니다.
+
 ## 쿼리
 
 분석은 [`sql/`](sql) 폴더의 쿼리 9개로 했습니다(SQLite). 핵심은 할인율 구간별 이익을 계산한 [`03_discount_bands.sql`](sql/03_discount_bands.sql)이고, 모든 쿼리의 결과는 [`results.md`](results.md)에 있습니다.

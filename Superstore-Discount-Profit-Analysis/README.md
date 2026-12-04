@@ -13,6 +13,8 @@ Checked whether bigger discounts bring more profit, starting from the hypothesis
 
 [Sample Superstore dataset](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) (Kaggle). 9,994 order lines, 5,009 orders, January 2014 to December 2017.
 
+Profit is the dataset's own `Profit` column. There are no cost or shipping cost columns, so which costs it includes is not known.
+
 ## Queries
 
 The analysis is nine queries in the [`sql/`](sql) folder, run on SQLite. The main one is [`03_discount_bands.sql`](sql/03_discount_bands.sql), which computes profit by discount band; full output of every query is in [`results.md`](results.md).
