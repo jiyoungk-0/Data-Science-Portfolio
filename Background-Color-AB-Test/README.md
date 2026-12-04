@@ -39,17 +39,19 @@ To test, with an A/B test, whether changing a website's background from white to
 
 ## Analysis
 
-### 1. Were the two groups comparable?
+### 1. Were the groups split evenly?
 
-Before comparing results, I checked that the groups looked alike on things the background colour should not affect.
+If one group happened to get more of a certain kind of user, a difference in conversion could come from who was in the group rather than from the colour. So I first compared the device and region mix of the two groups.
 
 | | A | B |
 |---|---|---|
 | Mobile share | 50.6% | 47.8% |
-| Avg page views | 7.6 | 7.5 |
-| Avg time spent (s) | 242 | 243 |
+| England | 24.1% | 25.8% |
+| Northern Ireland | 24.4% | 25.3% |
+| Scotland | 26.6% | 24.6% |
+| Wales | 25.0% | 24.3% |
 
-The groups are well balanced, so the difference in conversion can be attributed to the background colour.
+The groups are similar. The mobile share differs by about 3 pp, but as the device results below show, B converts about equally better on desktop and on mobile separately, so this does not change the conclusion.
 
 ### 2. Conversion rate and significance
 

@@ -67,10 +67,10 @@ by_location <- ab %>%
   mutate(Lift_pp = (Rate_B - Rate_A) * 100)
 print(by_location)
 
-# 6. Were the groups comparable? (sanity check) ------------------------------
-balance <- ab %>%
-  group_by(Group) %>%
-  summarise(Mobile_share = mean(Device == "Mobile"),
-            Avg_page_views = mean(Page.Views),
-            Avg_time_spent = mean(Time.Spent), .groups = "drop")
-print(balance)
+# 6. Were the groups split evenly? (sanity check) ----------------------------
+# Compare who ended up in each group, using traits the background colour
+# cannot change: device and region.
+print(round(prop.table(table(ab$Group, ab$Device), 1), 3))
+print(round(prop.table(table(ab$Group, ab$Location), 1), 3))
+cat(sprintf("Device mix difference p = %.3f\n", chisq.test(table(ab$Group, ab$Device))$p.value))
+cat(sprintf("Region mix difference p = %.3f\n", chisq.test(table(ab$Group, ab$Location))$p.value))
