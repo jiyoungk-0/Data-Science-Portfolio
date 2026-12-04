@@ -27,22 +27,22 @@ class ParityTest(unittest.TestCase):
 
     def test_same_results(self):
         cases = 0
-        for game, tz, mode in itertools.product(["game_a", "game_b"], ["KST", "UTC"], ["and", "or"]):
+        for service, tz, mode in itertools.product(["service_a", "service_b"], ["KST", "UTC"], ["and", "or"]):
             for k in range(1, len(MODELS) + 1):
                 for models in itertools.combinations(MODELS, k):
-                    new_pm, new_c = extract(game, "2026-01-05", "2026-01-20", list(models), mode, tz)
-                    old_pm, old_c = extract_hardcoded(game, "2026-01-05", "2026-01-20", list(models), mode, tz)
+                    new_pm, new_c = extract(service, "2026-01-05", "2026-01-20", list(models), mode, tz)
+                    old_pm, old_c = extract_hardcoded(service, "2026-01-05", "2026-01-20", list(models), mode, tz)
                     self.assertEqual(new_pm.keys(), old_pm.keys())
                     for name in new_pm:
-                        self.assertTrue(new_pm[name].equals(old_pm[name]), (game, tz, mode, models, name))
-                    self.assertTrue(new_c.equals(old_c), (game, tz, mode, models))
+                        self.assertTrue(new_pm[name].equals(old_pm[name]), (service, tz, mode, models, name))
+                    self.assertTrue(new_c.equals(old_c), (service, tz, mode, models))
                     cases += 1
         print(f"\n{cases} cases matched")
 
     def test_and_is_subset_of_or(self):
         models = ["model_a", "model_b"]
-        _, and_c = extract("game_a", "2026-01-01", "2026-01-31", models, "and")
-        _, or_c = extract("game_a", "2026-01-01", "2026-01-31", models, "or")
+        _, and_c = extract("service_a", "2026-01-01", "2026-01-31", models, "and")
+        _, or_c = extract("service_a", "2026-01-01", "2026-01-31", models, "or")
         self.assertTrue(set(and_c["user_id"]) <= set(or_c["user_id"]))
 
 

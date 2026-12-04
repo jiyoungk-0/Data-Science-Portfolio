@@ -3,7 +3,7 @@
 To add or remove a model, edit models.json only; this code does not change.
 Runs without a UI (headless):
 
-    python extract.py --game game_a --start 2026-01-05 --end 2026-01-10 \
+    python extract.py --service service_a --start 2026-01-05 --end 2026-01-10 \
         --models model_a model_b --mode or --tz KST --out result.xlsx
 """
 import argparse
@@ -19,7 +19,7 @@ DB_PATH = BASE / "data" / "sample.db"
 CONFIG_PATH = BASE / "models.json"
 TZ_OFFSET = {"UTC": 0, "KST": 9}
 # Every model's output is mapped to these common column names
-COMMON_COLS = ["game", "user_id", "detected_at", "model"]
+COMMON_COLS = ["service", "user_id", "detected_at", "model"]
 
 
 def load_config(path=CONFIG_PATH):
@@ -40,14 +40,14 @@ def build_query(name, cfg):
     """Build the SQL for one model from its config. Differences in column names are resolved here."""
     extras = "".join(f", {c}" for c in cfg["extra_cols"])
     return (
-        f"SELECT game, {cfg['user_col']} AS user_id, {cfg['time_col']} AS detected_at, "
+        f"SELECT service, {cfg['user_col']} AS user_id, {cfg['time_col']} AS detected_at, "
         f"'{name}' AS model{extras} "
         f"FROM {cfg['table']} "
-        f"WHERE game = ? AND {cfg['time_col']} >= ? AND {cfg['time_col']} < ?"
+        f"WHERE service = ? AND {cfg['time_col']} >= ? AND {cfg['time_col']} < ?"
     )
 
 
-def extract(game, start, end, models, mode="or", tz="KST", db_path=DB_PATH, config=None):
+def extract(service, start, end, models, mode="or", tz="KST", db_path=DB_PATH, config=None):
     """Return results per model and a combined result using AND/OR."""
     config = config or load_config()
     s_utc, e_utc = to_utc_range(start, end, tz)
@@ -56,26 +56,26 @@ def extract(game, start, end, models, mode="or", tz="KST", db_path=DB_PATH, conf
     per_model = {}
     for name in models:
         cfg = config[name]
-        if game not in cfg["games"]:
-            continue  # skip models that do not apply to this game
-        df = pd.read_sql_query(build_query(name, cfg), con, params=(game, s_utc, e_utc))
+        if service not in cfg["services"]:
+            continue  # skip models that do not apply to this service
+        df = pd.read_sql_query(build_query(name, cfg), con, params=(service, s_utc, e_utc))
         df["detected_at"] = (pd.to_datetime(df["detected_at"]) + timedelta(hours=TZ_OFFSET[tz])).dt.strftime("%Y-%m-%d %H:%M:%S")
         per_model[name] = df
 
-    users = pd.read_sql_query("SELECT * FROM users WHERE game = ?", con, params=(game,))
+    users = pd.read_sql_query("SELECT * FROM users WHERE service = ?", con, params=(service,))
     con.close()
 
     combined = combine(per_model, mode)
-    combined = combined.merge(users, on=["game", "user_id"], how="left")  # join user info
+    combined = combined.merge(users, on=["service", "user_id"], how="left")  # join user info
     return per_model, combined
 
 
 def combine(per_model, mode):
     """AND: users flagged by every selected model / OR: users flagged by at least one."""
     if not per_model:
-        return pd.DataFrame(columns=["game", "user_id", "models"])
-    hits = pd.concat([df[["game", "user_id", "model"]] for df in per_model.values()]).drop_duplicates()
-    grouped = hits.groupby(["game", "user_id"])["model"].agg(lambda m: ",".join(sorted(m))).reset_index(name="models")
+        return pd.DataFrame(columns=["service", "user_id", "models"])
+    hits = pd.concat([df[["service", "user_id", "model"]] for df in per_model.values()]).drop_duplicates()
+    grouped = hits.groupby(["service", "user_id"])["model"].agg(lambda m: ",".join(sorted(m))).reset_index(name="models")
     if mode == "and":
         need = len(per_model)
         grouped = grouped[grouped["models"].str.count(",") + 1 == need]
@@ -91,7 +91,7 @@ def save_excel(per_model, combined, out):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--game", required=True)
+    p.add_argument("--service", required=True)
     p.add_argument("--start", required=True)
     p.add_argument("--end", required=True)
     p.add_argument("--models", nargs="+", required=True)
@@ -100,7 +100,7 @@ def main():
     p.add_argument("--out", default="result.xlsx")
     a = p.parse_args()
 
-    per_model, combined = extract(a.game, a.start, a.end, a.models, a.mode, a.tz)
+    per_model, combined = extract(a.service, a.start, a.end, a.models, a.mode, a.tz)
     save_excel(per_model, combined, a.out)
     for name, df in per_model.items():
         print(f"{name}: {len(df)} rows")
