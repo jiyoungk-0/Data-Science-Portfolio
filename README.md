@@ -2,13 +2,13 @@
 
 # Data Analysis & Automation Portfolio
 
-Projects in SQL, Python and R. Each README starts with the goal and the result.
+Projects in SQL, Python and R. Each project README starts with the question and the result.
 
-| Project | Goal → Result | Tools |
+| Project | Description | Tools |
 |---|---|---|
-| [Data Extraction Tool Refactoring](Data-Extraction-Tool-Refactoring) | Make a multi-model extraction tool easy to extend → a new model registered in the config is picked up automatically, with no code change | Python, SQL |
-| [Superstore Discount and Profitability Analysis](Superstore-Discount-Profit-Analysis) | Check whether bigger discounts bring more profit → the opposite: orders discounted above 20% lose $135K, cutting profit from $422K to $286K | SQL, Looker Studio |
-| [Website Background Colour A/B Test](Background-Color-AB-Test) | Test whether a black background converts better than white → conversion rose from 5.4% to 14.1% (+8.7 pp, statistically significant) | R |
+| [Data Extraction Tool Refactoring](Data-Extraction-Tool-Refactoring) | Restructures an extraction tool with hard-coded, per-model queries so new models are added through a config file | Python, SQL |
+| [Superstore Discount and Profitability Analysis](Superstore-Discount-Profit-Analysis) | Analyzes how profit changes with discount level in four years of retail sales data | SQL, Looker Studio |
+| [Website Background Colour A/B Test](Background-Color-AB-Test) | Tests whether a black website background converts better than a white one | R |
 
 ## Tools
 
