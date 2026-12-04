@@ -9,7 +9,7 @@ Tested whether changing an online store's background from white to black changes
 - Contrary to that hypothesis, page views and time on site were the same in both groups.
 - Instead, purchase conversion rose from **5.4% to 14.1%** (+8.7 pp, statistically significant), on desktop and mobile and in every region.
 - Among people with similar page views and time on site, the black background group still converted about 2–3 times as often.
-- **Conclusion:** on purchase conversion, the black background is clearly better. But the data only has page views, time on site and conversion, so metrics it does not include, such as revenue and return visits, should be checked before deciding. They are listed under "Result and recommendation" below.
+- **Conclusion:** on purchase conversion, the black background is clearly better. But the data only has page views, time on site and conversion, so metrics it does not include, such as revenue and return visits, should be checked before deciding.
 
 ## Data
 
