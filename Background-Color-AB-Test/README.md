@@ -78,7 +78,9 @@ The dataset's original question was whether a black background increases time on
 | Avg page views | 7.6 | 7.5 | Not significant (p = 0.44) |
 | Avg time on site (s) | 242 | 243 | Not significant (p = 0.64) |
 
-Page views and time on site did not differ, so the original hypothesis is not supported. Conversion, however, differed a lot, so I also compared people with similar page views and time on site.
+Average page views and time on site did not differ between groups (t-test), so the original hypothesis, "a black background makes people stay longer and view more", is not supported.
+
+Equal averages can still hide different mixes. If group B had both more heavy browsers and more light browsers, the averages could match while the heavy browsers pushed conversion up. To check that the conversion gap really comes from the background colour, I split page views and time on site into four bands of roughly equal size and compared the two groups within each band.
 
 | Page views | A | B |
 |---|---|---|
