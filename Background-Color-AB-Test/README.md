@@ -9,7 +9,7 @@ Tested whether changing an online store's site-wide background from white to bla
 - The black background raised purchase conversion from **5.4% to 14.1%** (+8.7 pp, statistically significant).
 - The effect held on desktop and mobile and in every region.
 - Among people with similar page views and time on site, the black background group still converted about 2–3 times as often. The extra purchases did not come from more browsing.
-- **Conclusion:** on purchase conversion alone, the black background is clearly better. But this looks at one factor and one outcome, so order value and repeat purchase rate should be checked before deciding.
+- **Conclusion:** on purchase conversion alone, the black background is clearly better. But the only customer behaviour in the data is page views, time on site and purchase, so order value and repeat purchase rate should be checked before deciding.
 
 ## Data
 
@@ -105,7 +105,7 @@ B converts about 2–3 times as often in every band. In a logistic regression th
 - The effect pointed the same way for every device and region.
 - Among people with similar page views and time on site, B still converted more.
 
-**Recommendation:** on purchase conversion, the black background wins. But this analysis looks at a single factor, the background colour, and a single outcome, purchase, which is not enough on its own to redesign the site. These would make the decision clearer:
+**Recommendation:** on purchase conversion, the black background wins. But the only customer behaviour this data shows is page views, time on site and purchase, which is not enough on its own to redesign the site. These would make the decision clearer:
 
 - **Average order value:** more purchases with smaller baskets could leave revenue flat.
 - **Repeat purchase rate (retention):** whether first-time buyers come back shows the long-term effect.
@@ -118,7 +118,7 @@ B converts about 2–3 times as often in every band. In a logistic regression th
 ## Limitations
 
 - The data does not define the site or the conversion, so this analysis assumes an online store and a purchase.
-- Only the background colour and purchase are covered. Order value, repeat purchases and acquisition channel are not in the data.
+- The only customer behaviour in the data is page views, time on site and purchase. Order value, repeat purchases and acquisition channel are not included.
 - This is a Kaggle practice dataset, so the size of the effect may differ on a real store.
 
 ## How to run
