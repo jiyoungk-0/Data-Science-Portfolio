@@ -4,18 +4,20 @@
 
 ## Summary
 
-Tested whether changing an online store's site-wide background from white to black changes the purchase conversion rate.
+Tested whether changing an online store's background from white to black changes how customers behave. The dataset's original question was "do people stay longer and view more pages with a black background?"
 
-- The black background raised purchase conversion from **5.4% to 14.1%** (+8.7 pp, statistically significant).
-- The effect held on desktop and mobile and in every region.
-- The black background group did not view more pages or stay longer. Among people with similar page views and time on site, it still converted about 2–3 times as often.
-- **Conclusion:** on purchase conversion alone, the black background is clearly better. But the only customer behaviour in the data is page views, time on site and purchase, so order value and repeat purchase rate should be checked before deciding.
+- Contrary to that hypothesis, page views and time on site were the same in both groups.
+- Instead, purchase conversion rose from **5.4% to 14.1%** (+8.7 pp, statistically significant), on desktop and mobile and in every region.
+- Among people with similar page views and time on site, the black background group still converted about 2–3 times as often.
+- **Conclusion:** on purchase conversion, the black background is clearly better. But the data only has page views, time on site and conversion, so metrics it does not include, such as revenue and return visits, should be checked before deciding. They are listed under "Result and recommendation" below.
 
 ## Data
 
-[AB Testing Practice](https://www.kaggle.com/datasets/adarsh0806/ab-testing-practice) (Kaggle, 2024). Synthetic data, 5,000 users.
+[AB Testing Practice](https://www.kaggle.com/datasets/adarsh0806/ab-testing-practice) (Kaggle, 2024). 5,000 users.
 
-**Assumption:** the data does not say what kind of site this is or what counts as a conversion. This analysis treats it as a site-wide background change on an **online store**, and reads conversion as a **purchase**.
+According to the dataset description, it is synthetic data generated with NumPy random sampling, emulating visits to an imaginary UK retail website.
+
+**How conversion is read:** the data defines conversion as "completed a desired action", such as a purchase or a sign-up. Because the site is a retail website, this analysis reads conversion as a **purchase**.
 
 | Column | Description |
 |---|---|
@@ -67,14 +69,16 @@ Mobile shows a slightly larger lift, but a logistic regression with a `Group × 
 
 B converts better in every region.
 
-### 5. Did browsing change too?
+### 5. The original question: did people stay longer and view more?
+
+The dataset's original question was whether a black background increases time on site and page views.
 
 | | A | B | Difference |
 |---|---|---|---|
 | Avg page views | 7.6 | 7.5 | Not significant (p = 0.44) |
 | Avg time on site (s) | 242 | 243 | Not significant (p = 0.64) |
 
-On average both groups viewed about the same number of pages for about the same time. Averages alone are not enough, so I also compared people with similar page views and time on site.
+Page views and time on site did not differ, so the original hypothesis is not supported. Conversion, however, differed a lot, so I also compared people with similar page views and time on site.
 
 | Page views | A | B |
 |---|---|---|
@@ -90,7 +94,7 @@ On average both groups viewed about the same number of pages for about the same 
 | 244–346 | 5.3% | 14.9% |
 | 347–449 | 5.8% | 13.0% |
 
-B converts about 2–3 times as often in every band. In a logistic regression that includes page views and time on site, the background effect stays significant (p < 0.001), while page views and time on site show no link to conversion. In other words, even with the same page views and time on site, the black background group converts more.
+B converts about 2–3 times as often in every band. In a logistic regression that includes page views and time on site, the background effect stays significant (p < 0.001), while page views and time on site show no link to conversion. In other words, even with the same page views and time on site, the black background group converts more. (For why page views and time on site show no link to conversion, see "Limitations".)
 
 ## Result and recommendation
 
@@ -105,21 +109,23 @@ B converts about 2–3 times as often in every band. In a logistic regression th
 - The effect pointed the same way for every device and region.
 - Among people with similar page views and time on site, B still converted more.
 
-**Recommendation:** on purchase conversion, the black background wins. But the only customer behaviour this data shows is page views, time on site and purchase, which is not enough on its own to redesign the site. These would make the decision clearer:
+**Recommendation:** on purchase conversion, the black background wins. But the only customer behaviour this data shows is page views, time on site and conversion, which is not enough on its own to redesign the site. These would make the decision clearer:
 
 - **Average order value:** more purchases with smaller baskets could leave revenue flat.
 - **Repeat purchase rate (retention):** whether first-time buyers come back shows the long-term effect.
 - **Cart abandonment rate:** whether fewer people leave items in the cart shows which step of the funnel the colour affects.
 - **By acquisition channel:** whether the effect differs for shoppers from ads, search or social shows where marketing spend works best.
 - **New vs returning customers:** whether the effect holds for existing customers as well as first-time visitors.
+- **Timing and test length:** whether the effect only appeared in a particular period, such as a sale season, or was a short-lived novelty, needs data over a longer period.
 
 ![Purchase conversion by group](assets/conversion_rate_by_group.png)
 
 ## Limitations
 
-- The data does not define the site or the conversion, so this analysis assumes an online store and a purchase.
-- The only customer behaviour in the data is page views, time on site and purchase. Order value, repeat purchases and acquisition channel are not included.
-- This is a Kaggle practice dataset, so the size of the effect may differ on a real store.
+- The data defines conversion as a desired action such as a purchase or sign-up; this analysis reads it as a purchase.
+- The only customer behaviour in the data is page views, time on site and conversion. Order value, repeat purchases and acquisition channel are not included.
+- The data was generated with NumPy random sampling, so the lack of any link between page views or time on site and conversion may simply come from each value being generated separately. It should not be read as a real customer behaviour pattern.
+- The size of the effect may differ on a real store.
 
 ## How to run
 
