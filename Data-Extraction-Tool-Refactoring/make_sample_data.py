@@ -26,11 +26,11 @@ def main():
 
     cur.execute("CREATE TABLE users (service TEXT, user_id TEXT, account_created TEXT, region TEXT)")
     # Model A: score-based
-    cur.execute("CREATE TABLE model_a_result (service TEXT, user_id TEXT, detected_at_utc TEXT, score REAL)")
+    cur.execute("CREATE TABLE model_a_result (service TEXT, user_id TEXT, created_at_utc TEXT, score REAL)")
     # Model B: rule-based, with a different user ID column name
     cur.execute("CREATE TABLE model_b_result (service TEXT, uid TEXT, event_time_utc TEXT, rule_id TEXT)")
     # Model C: cluster-based, applies to service_a only
-    cur.execute("CREATE TABLE model_c_result (service TEXT, user_id TEXT, detected_at_utc TEXT, cluster INTEGER, score REAL)")
+    cur.execute("CREATE TABLE model_c_result (service TEXT, user_id TEXT, created_at_utc TEXT, cluster INTEGER, score REAL)")
 
     for service in SERVICES:
         ids = [f"{service[-1].upper()}{i:04d}" for i in range(300)]

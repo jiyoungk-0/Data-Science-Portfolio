@@ -20,25 +20,25 @@ def extract_hardcoded(service, start, end, models, mode="or", tz="KST", db_path=
     for name in models:
         if name == "model_a":
             df = pd.read_sql_query(
-                "SELECT service, user_id, detected_at_utc AS detected_at, 'model_a' AS model, score "
-                "FROM model_a_result WHERE service = ? AND detected_at_utc >= ? AND detected_at_utc < ?",
+                "SELECT service, user_id, created_at_utc AS created_at, 'model_a' AS model, score "
+                "FROM model_a_result WHERE service = ? AND created_at_utc >= ? AND created_at_utc < ?",
                 con, params=(service, s_utc, e_utc))
         elif name == "model_b":
             df = pd.read_sql_query(
-                "SELECT service, uid AS user_id, event_time_utc AS detected_at, 'model_b' AS model, rule_id "
+                "SELECT service, uid AS user_id, event_time_utc AS created_at, 'model_b' AS model, rule_id "
                 "FROM model_b_result WHERE service = ? AND event_time_utc >= ? AND event_time_utc < ?",
                 con, params=(service, s_utc, e_utc))
         elif name == "model_c":
             if service != "service_a":
                 continue
             df = pd.read_sql_query(
-                "SELECT service, user_id, detected_at_utc AS detected_at, 'model_c' AS model, cluster, score "
-                "FROM model_c_result WHERE service = ? AND detected_at_utc >= ? AND detected_at_utc < ?",
+                "SELECT service, user_id, created_at_utc AS created_at, 'model_c' AS model, cluster, score "
+                "FROM model_c_result WHERE service = ? AND created_at_utc >= ? AND created_at_utc < ?",
                 con, params=(service, s_utc, e_utc))
         else:
             raise ValueError(f"unknown model: {name}")
 
-        df["detected_at"] = (pd.to_datetime(df["detected_at"]) + timedelta(hours=TZ_OFFSET[tz])).dt.strftime("%Y-%m-%d %H:%M:%S")
+        df["created_at"] = (pd.to_datetime(df["created_at"]) + timedelta(hours=TZ_OFFSET[tz])).dt.strftime("%Y-%m-%d %H:%M:%S")
         per_model[name] = df
 
     users = pd.read_sql_query("SELECT * FROM users WHERE service = ?", con, params=(service,))

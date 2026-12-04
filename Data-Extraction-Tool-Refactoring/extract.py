@@ -19,7 +19,7 @@ DB_PATH = BASE / "data" / "sample.db"
 CONFIG_PATH = BASE / "models.json"
 TZ_OFFSET = {"UTC": 0, "KST": 9}
 # Every model's output is mapped to these common column names
-COMMON_COLS = ["service", "user_id", "detected_at", "model"]
+COMMON_COLS = ["service", "user_id", "created_at", "model"]
 
 
 def load_config(path=CONFIG_PATH):
@@ -40,7 +40,7 @@ def build_query(name, cfg):
     """Build the SQL for one model from its config. Differences in column names are resolved here."""
     extras = "".join(f", {c}" for c in cfg["extra_cols"])
     return (
-        f"SELECT service, {cfg['user_col']} AS user_id, {cfg['time_col']} AS detected_at, "
+        f"SELECT service, {cfg['user_col']} AS user_id, {cfg['time_col']} AS created_at, "
         f"'{name}' AS model{extras} "
         f"FROM {cfg['table']} "
         f"WHERE service = ? AND {cfg['time_col']} >= ? AND {cfg['time_col']} < ?"
@@ -59,7 +59,7 @@ def extract(service, start, end, models, mode="or", tz="KST", db_path=DB_PATH, c
         if service not in cfg["services"]:
             continue  # skip models that do not apply to this service
         df = pd.read_sql_query(build_query(name, cfg), con, params=(service, s_utc, e_utc))
-        df["detected_at"] = (pd.to_datetime(df["detected_at"]) + timedelta(hours=TZ_OFFSET[tz])).dt.strftime("%Y-%m-%d %H:%M:%S")
+        df["created_at"] = (pd.to_datetime(df["created_at"]) + timedelta(hours=TZ_OFFSET[tz])).dt.strftime("%Y-%m-%d %H:%M:%S")
         per_model[name] = df
 
     users = pd.read_sql_query("SELECT * FROM users WHERE service = ?", con, params=(service,))
@@ -71,7 +71,7 @@ def extract(service, start, end, models, mode="or", tz="KST", db_path=DB_PATH, c
 
 
 def combine(per_model, mode):
-    """AND: users flagged by every selected model / OR: users flagged by at least one."""
+    """AND: users returned by every selected model / OR: users returned by at least one."""
     if not per_model:
         return pd.DataFrame(columns=["service", "user_id", "models"])
     hits = pd.concat([df[["service", "user_id", "model"]] for df in per_model.values()]).drop_duplicates()

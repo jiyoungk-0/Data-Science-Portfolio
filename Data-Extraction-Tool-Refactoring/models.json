@@ -2,7 +2,7 @@
   "model_a": {
     "table": "model_a_result",
     "user_col": "user_id",
-    "time_col": "detected_at_utc",
+    "time_col": "created_at_utc",
     "extra_cols": ["score"],
     "services": ["service_a", "service_b"]
   },
@@ -16,7 +16,7 @@
   "model_c": {
     "table": "model_c_result",
     "user_col": "user_id",
-    "time_col": "detected_at_utc",
+    "time_col": "created_at_utc",
     "extra_cols": ["cluster", "score"],
     "services": ["service_a"]
   }
