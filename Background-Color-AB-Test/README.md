@@ -2,7 +2,9 @@
 
 # Website Background Colour A/B Test
 
-Does switching a website's background from white to black change how many visitors convert?
+## Purpose
+
+To test, with an A/B test, whether changing a website's background from white to black changes the conversion rate.
 
 ## Result
 

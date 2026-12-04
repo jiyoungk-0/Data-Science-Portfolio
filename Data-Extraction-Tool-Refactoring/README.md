@@ -2,8 +2,11 @@
 
 # Data Extraction Tool Refactoring: From Hard-Coded to Config-Driven
 
-A small rebuild, on synthetic data, of how I restructured an internal data extraction tool at work.
-The real code and data cannot be shared, so every table and name here is made up.
+## Purpose
+
+To restructure a data extraction tool with hard-coded, per-model queries so that new models are picked up without code changes.
+
+This is a small rebuild, on synthetic data, of work I did on an internal tool. The real code and data cannot be shared, so every table and name here is made up.
 
 ## Result
 

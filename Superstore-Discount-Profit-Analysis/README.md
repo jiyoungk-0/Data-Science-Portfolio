@@ -2,11 +2,13 @@
 
 # Superstore Discount and Profitability Analysis
 
-Do bigger discounts bring in more profit? I expected they might, since deeper discounts should drive more sales. Using SQL on four years (2014–2017) of a US superstore's sales, $2.30M at a 12.5% margin, I checked how profit changes as the discount rises.
+## Purpose
+
+To check whether bigger discounts bring more profit. The starting hypothesis was that deeper discounts drive more sales and therefore more profit. I analyzed how profit changes with discount level using SQL on a US superstore's sales data.
 
 ## Result
 
-**No. Orders discounted above 20% are 16% of sales but lose $135K. All other orders together earn $422K; these losses bring final profit down to $286K.**
+**The opposite of the hypothesis. Orders discounted above 20% are 16% of sales but lose $135K. All other orders together earn $422K; these losses bring final profit down to $286K.**
 
 | Discount | Share of sales | Profit | Margin | Lines that lose money |
 |---|---|---|---|---|
