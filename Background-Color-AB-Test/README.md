@@ -90,7 +90,7 @@ On average both groups viewed about the same number of pages for about the same 
 | 244–346 | 5.3% | 14.9% |
 | 347–449 | 5.8% | 13.0% |
 
-B converts about 2–3 times as often in every band. In a logistic regression that includes page views and time on site, the background effect stays significant (p < 0.001), while page views and time on site show no link to conversion. Among people who browsed the same amount, the black background group bought more.
+B converts about 2–3 times as often in every band. In a logistic regression that includes page views and time on site, the background effect stays significant (p < 0.001), while page views and time on site show no link to conversion. In other words, even when the number of pages viewed and the time on site are the same, the black background group converts more.
 
 ## Result and recommendation
 
@@ -103,7 +103,7 @@ B converts about 2–3 times as often in every band. In a logistic regression th
 - The black background raised purchase conversion by **8.7 percentage points** (95% CI: 7.0 to 10.3 pp), about **2.6 times** the white version.
 - That is about **870 more purchases per 10,000 visitors**.
 - The effect pointed the same way for every device and region.
-- Among people who browsed the same amount, B still converted more.
+- Among people with similar page views and time on site, B still converted more.
 
 **Recommendation:** on purchase conversion, the black background wins. But this analysis looks at a single factor, the background colour, and a single outcome, purchase, which is not enough on its own to redesign the site. These would make the decision clearer:
 
