@@ -7,7 +7,7 @@
 Checked whether bigger discounts bring more profit, starting from the hypothesis that deeper discounts drive more sales and therefore more profit.
 
 - The opposite: orders discounted above 20% lose **$135K**, cutting profit from $422K to $286K.
-- **Conclusion:** cap discounts at 20%, starting with Tables and the Central region.
+- **Conclusion:** cap discounts at 20%. Deep discounts and the losses they cause are concentrated in the Tables category and the Central region, so starting there would have the biggest effect.
 
 ## Data
 
