@@ -8,7 +8,7 @@ Tested whether changing a website's background from white to black changes the c
 
 - The black background raised conversion from **5.4% to 14.1%** (+8.7 pp, statistically significant).
 - The effect held on desktop and mobile and in every region.
-- **Conclusion:** switch to the black background. Because the data is synthetic, run one more test on real traffic before a full rollout.
+- **Conclusion:** on conversion alone, the black background is clearly better. But this looks at one factor and one outcome, so the decision should also weigh order value, bounce rate and return visits.
 
 ## Data
 
@@ -77,14 +77,19 @@ B converts better in every region.
 - In practical terms: about **870 more conversions per 10,000 visitors**.
 - The effect held in every segment checked: desktop and mobile, and all four UK regions.
 
-**Recommendation:** the black background is worth rolling out, but this dataset is synthetic, so the next step is to confirm the result with a real test on live traffic before a full release.
+**Recommendation:** on conversion, the black background wins. But this analysis looks at a single factor, the background colour, and a single outcome, conversion, which is not enough on its own to change a design. These would make the decision clearer:
+
+- **Order value and revenue:** more conversions with smaller orders could leave revenue flat.
+- **Bounce rate and return visits:** a dark background can tire the eyes and keep some users from coming back.
+- **A longer period:** to tell a short-lived novelty effect from a lasting one.
+- **Other UI elements:** text and button colours that change with the background should be tested separately.
 
 ![Conversion rate by group](assets/conversion_rate_by_group.png)
 
 ## Limitations
 
-- The data is synthetic, so the size of the effect is likely larger than a real design change would produce.
-- Only conversion is measured. A real test should also watch for side effects such as readability complaints or bounce rate.
+- Only the background colour and conversion are covered. Revenue, bounce rate and return visits are not in the data.
+- This is a Kaggle practice dataset, so the size of the effect may differ on a real service.
 
 ## How to run
 
