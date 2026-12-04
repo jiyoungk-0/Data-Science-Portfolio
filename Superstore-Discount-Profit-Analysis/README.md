@@ -1,6 +1,6 @@
 [English](README.md) | [한국어](README.ko.md)
 
-# Superstore Discount and Profitability Analysis
+# Discount and Profitability Analysis
 
 ## Summary
 

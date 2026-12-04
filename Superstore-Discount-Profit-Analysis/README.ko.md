@@ -1,6 +1,6 @@
 [English](README.md) | [한국어](README.ko.md)
 
-# Superstore 할인율별 수익성 분석
+# 할인율별 수익성 분석
 
 ## 요약
 
