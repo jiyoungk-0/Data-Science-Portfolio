@@ -9,6 +9,8 @@
 - 가설과 반대로, 할인율 20%를 넘는 주문은 **13.5만 달러 손실**을 냈습니다. 할인율 20% 이하 주문의 이익(42.2만 달러)에서 이 손실을 빼면 전체 이익은 28.6만 달러입니다.
 - **결론:** 할인율을 최대 20%로 제한하는 것을 제안합니다. 20%를 넘는 큰 할인과 손실이 테이블 카테고리와 Central 지역에 몰려 있어, 이 두 곳부터 적용하면 효과가 가장 큽니다.
 
+![할인율별 수익성 대시보드](assets/dashboard.png)
+
 ## 데이터
 
 [Sample Superstore dataset](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) (Kaggle). 주문 항목 9,994건, 주문 5,009건, 2014년 1월–2017년 12월.
@@ -73,9 +75,3 @@ python run_queries.py
 ```
 
 CSV를 메모리 안의 SQLite `orders` 테이블로 불러온 뒤 `sql/` 폴더의 쿼리를 순서대로 실행하고, 결과를 화면에 출력하면서 `results.md`로 저장합니다.
-
-## 대시보드
-
-같은 데이터로 Google Looker Studio 대시보드도 만들었습니다: [Superstore Dashboard](https://lookerstudio.google.com/reporting/419d9461-5c52-4128-b320-9c12e1414a10)
-
-![대시보드](assets/Superstore_Performance_Dashboard-images-0.jpg)

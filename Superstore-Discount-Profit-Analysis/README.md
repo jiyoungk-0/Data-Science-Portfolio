@@ -9,6 +9,8 @@ Checked whether bigger discounts bring more profit, starting from the hypothesis
 - The opposite: orders discounted above 20% lose **$135K**. Orders at 20% or less earn $422K; subtracting this loss leaves total profit at $286K.
 - **Conclusion:** cap discounts at 20%. Deep discounts and the losses they cause are concentrated in the Tables category and the Central region, so starting there would have the biggest effect.
 
+![Discount and profitability dashboard](assets/dashboard.png)
+
 ## Data
 
 [Sample Superstore dataset](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) (Kaggle). 9,994 order lines, 5,009 orders, January 2014 to December 2017.
@@ -73,9 +75,3 @@ python run_queries.py
 ```
 
 The script loads the CSV into an in-memory SQLite table called `orders`, runs every file in `sql/` in order, prints the results and saves them to `results.md`.
-
-## Dashboard
-
-I also built an interactive dashboard in Google Looker Studio on the same data: [Superstore Dashboard](https://lookerstudio.google.com/reporting/419d9461-5c52-4128-b320-9c12e1414a10)
-
-![Dashboard overview](assets/Superstore_Performance_Dashboard-images-0.jpg)
