@@ -8,7 +8,7 @@ Tested whether changing an online store's site-wide background from white to bla
 
 - The black background raised purchase conversion from **5.4% to 14.1%** (+8.7 pp, statistically significant).
 - The effect held on desktop and mobile and in every region.
-- Page views and time on site were the same in both groups. The black background did not make shoppers stay longer; it turned the same visits into more purchases.
+- Among people with similar page views and time on site, the black background group still converted about 2–3 times as often. The extra purchases did not come from more browsing.
 - **Conclusion:** on purchase conversion alone, the black background is clearly better. But this looks at one factor and one outcome, so order value and repeat purchase rate should be checked before deciding.
 
 ## Data
@@ -74,7 +74,23 @@ B converts better in every region.
 | Avg page views | 7.6 | 7.5 | Not significant (p = 0.44) |
 | Avg time on site (s) | 242 | 243 | Not significant (p = 0.64) |
 
-Both groups viewed about the same number of pages for about the same time. The black background did not make people browse more; it seems to have helped them decide to buy within the same visit, perhaps because products or the buy button stood out more.
+On average both groups viewed about the same number of pages for about the same time. Averages alone are not enough, so I also compared people with similar page views and time on site.
+
+| Page views | A | B |
+|---|---|---|
+| 1–4 | 6.3% | 14.0% |
+| 5–8 | 5.3% | 14.7% |
+| 9–11 | 4.9% | 15.3% |
+| 12–14 | 4.8% | 11.9% |
+
+| Time on site (s) | A | B |
+|---|---|---|
+| 40–137 | 5.4% | 13.5% |
+| 138–243 | 5.1% | 14.8% |
+| 244–346 | 5.3% | 14.9% |
+| 347–449 | 5.8% | 13.0% |
+
+B converts about 2–3 times as often in every band. In a logistic regression that includes page views and time on site, the background effect stays significant (p < 0.001), while page views and time on site show no link to conversion. Among people who browsed the same amount, the black background group bought more.
 
 ## Result and recommendation
 
@@ -87,7 +103,7 @@ Both groups viewed about the same number of pages for about the same time. The b
 - The black background raised purchase conversion by **8.7 percentage points** (95% CI: 7.0 to 10.3 pp), about **2.6 times** the white version.
 - That is about **870 more purchases per 10,000 visitors**.
 - The effect pointed the same way for every device and region.
-- Page views and time on site did not change.
+- Among people who browsed the same amount, B still converted more.
 
 **Recommendation:** on purchase conversion, the black background wins. But this analysis looks at a single factor, the background colour, and a single outcome, purchase, which is not enough on its own to redesign the site. These would make the decision clearer:
 

@@ -83,3 +83,22 @@ engagement <- ab %>%
 print(engagement)
 cat(sprintf("Page views difference p = %.3f\n", t.test(Page.Views ~ Group, data = ab)$p.value))
 cat(sprintf("Time spent difference p = %.3f\n", t.test(Time.Spent ~ Group, data = ab)$p.value))
+
+# 8. At the same level of browsing, does B still convert more? --------------
+by_pv <- ab %>%
+  mutate(Page_views_band = cut(Page.Views, c(0, 4, 8, 11, 14), include.lowest = TRUE)) %>%
+  group_by(Page_views_band, Group) %>%
+  summarise(Rate = mean(Converted), .groups = "drop") %>%
+  pivot_wider(names_from = Group, values_from = Rate)
+print(by_pv)
+
+by_time <- ab %>%
+  mutate(Time_band = cut(Time.Spent, quantile(Time.Spent, 0:4 / 4), include.lowest = TRUE)) %>%
+  group_by(Time_band, Group) %>%
+  summarise(Rate = mean(Converted), .groups = "drop") %>%
+  pivot_wider(names_from = Group, values_from = Rate)
+print(by_time)
+
+# Group effect after accounting for browsing
+m2 <- glm(Converted ~ Group + Page.Views + Time.Spent, data = ab, family = binomial)
+print(summary(m2)$coefficients)
