@@ -96,7 +96,7 @@ Equal averages can still hide different mixes. If group B had both more heavy br
 | 244–346 | 5.3% | 14.9% |
 | 347–449 | 5.8% | 13.0% |
 
-B converts about 2–3 times as often in every band. In a logistic regression that includes page views and time on site, the background effect stays significant (p < 0.001), while page views and time on site show no link to conversion. In other words, even with the same page views and time on site, the black background group converts more. (For why page views and time on site show no link to conversion, see "Limitations".)
+B converts about 2–3 times as often in every band. In a logistic regression that includes page views and time on site, the background effect stays significant (p < 0.001), while page views and time on site show no link to conversion. In other words, even with the same page views and time on site, the black background group converts more.
 
 ## Result and recommendation
 
