@@ -2,7 +2,7 @@
 
 # Superstore Discount and Profitability Analysis
 
-A US superstore sold $2.30M over four years (2014–2017) but kept only a 12.5% margin. I used SQL to find where the profit goes.
+Do bigger discounts bring in more profit? I expected they might, since deeper discounts should drive more sales. Using SQL on four years (2014–2017) of a US superstore's sales, $2.30M at a 12.5% margin, I checked how profit changes as the discount rises.
 
 ## Result
 
