@@ -74,3 +74,12 @@ print(round(prop.table(table(ab$Group, ab$Device), 1), 3))
 print(round(prop.table(table(ab$Group, ab$Location), 1), 3))
 cat(sprintf("Device mix difference p = %.3f\n", chisq.test(table(ab$Group, ab$Device))$p.value))
 cat(sprintf("Region mix difference p = %.3f\n", chisq.test(table(ab$Group, ab$Location))$p.value))
+
+# 7. Engagement: did the black background change how people browse? -------
+engagement <- ab %>%
+  group_by(Group) %>%
+  summarise(Avg_page_views = mean(Page.Views),
+            Avg_time_spent = mean(Time.Spent), .groups = "drop")
+print(engagement)
+cat(sprintf("Page views difference p = %.3f\n", t.test(Page.Views ~ Group, data = ab)$p.value))
+cat(sprintf("Time spent difference p = %.3f\n", t.test(Time.Spent ~ Group, data = ab)$p.value))
