@@ -1,7 +1,7 @@
-"""가짜 데이터로 data/sample.db 를 만든다.
+"""Create data/sample.db with synthetic data.
 
-실제 서비스의 테이블 구조를 흉내 내되, 모델마다 컬럼 이름과 구성이
-조금씩 다르게 만들어서 '모델별로 다른 컬럼' 문제를 재현한다.
+Each model table uses slightly different column names and extra columns,
+to reproduce the "every model looks different" problem.
 """
 import random
 import sqlite3
@@ -25,11 +25,11 @@ def main():
     cur = con.cursor()
 
     cur.execute("CREATE TABLE users (game TEXT, user_id TEXT, account_created TEXT, region TEXT)")
-    # 모델 A: 점수형
+    # Model A: score-based
     cur.execute("CREATE TABLE model_a_result (game TEXT, user_id TEXT, detected_at_utc TEXT, score REAL)")
-    # 모델 B: 룰 기반, 사용자 ID 컬럼 이름이 다름
+    # Model B: rule-based, with a different user ID column name
     cur.execute("CREATE TABLE model_b_result (game TEXT, uid TEXT, event_time_utc TEXT, rule_id TEXT)")
-    # 모델 C: 군집형, game_a 에만 적용됨
+    # Model C: cluster-based, applies to game_a only
     cur.execute("CREATE TABLE model_c_result (game TEXT, user_id TEXT, detected_at_utc TEXT, cluster INTEGER, score REAL)")
 
     for game in GAMES:

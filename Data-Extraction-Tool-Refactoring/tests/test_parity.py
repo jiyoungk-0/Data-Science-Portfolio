@@ -1,7 +1,7 @@
-"""개선 전(하드코딩)과 개선 후(설정 기반) 결과가 같은지 확인한다.
+"""Check that the hard-coded (before) and config-driven (after) versions return the same data.
 
-실제 업무에서 Databricks 와 Snowflake 결과를 비교했던 것처럼,
-구조를 바꾼 뒤에도 같은 데이터가 나오는지 여러 조건으로 검증한다.
+The same idea as comparing old and new environments after a migration:
+after changing the structure, confirm the output is unchanged across many conditions.
 
     python -m unittest discover tests
 """

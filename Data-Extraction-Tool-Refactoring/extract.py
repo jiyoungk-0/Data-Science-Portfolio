@@ -1,7 +1,7 @@
-"""설정 파일(models.json) 기반 데이터 추출.
+"""Config-driven data extraction (models.json).
 
-모델을 추가하거나 뺄 때 이 코드는 고치지 않고 models.json 만 바꾼다.
-화면 없이 실행할 수 있다(Headless):
+To add or remove a model, edit models.json only; this code does not change.
+Runs without a UI (headless):
 
     python extract.py --game game_a --start 2026-01-05 --end 2026-01-10 \
         --models model_a model_b --mode or --tz KST --out result.xlsx
@@ -18,7 +18,7 @@ BASE = Path(__file__).parent
 DB_PATH = BASE / "data" / "sample.db"
 CONFIG_PATH = BASE / "models.json"
 TZ_OFFSET = {"UTC": 0, "KST": 9}
-# 모든 모델 결과를 이 공통 컬럼 이름으로 맞춘다
+# Every model's output is mapped to these common column names
 COMMON_COLS = ["game", "user_id", "detected_at", "model"]
 
 
@@ -28,7 +28,7 @@ def load_config(path=CONFIG_PATH):
 
 
 def to_utc_range(start, end, tz):
-    """사용자가 고른 날짜(해당 시간대 기준)를 UTC 조회 구간으로 바꾼다. end 는 그 날 끝까지 포함."""
+    """Convert dates picked in the user's time zone to a UTC query range. The end date is inclusive."""
     off = timedelta(hours=TZ_OFFSET[tz])
     s = datetime.strptime(start, "%Y-%m-%d") - off
     e = datetime.strptime(end, "%Y-%m-%d") + timedelta(days=1) - off
@@ -37,7 +37,7 @@ def to_utc_range(start, end, tz):
 
 
 def build_query(name, cfg):
-    """모델 설정 하나로 SQL 을 만든다. 컬럼 이름 차이는 여기서 공통 이름으로 맞춘다."""
+    """Build the SQL for one model from its config. Differences in column names are resolved here."""
     extras = "".join(f", {c}" for c in cfg["extra_cols"])
     return (
         f"SELECT game, {cfg['user_col']} AS user_id, {cfg['time_col']} AS detected_at, "
@@ -48,7 +48,7 @@ def build_query(name, cfg):
 
 
 def extract(game, start, end, models, mode="or", tz="KST", db_path=DB_PATH, config=None):
-    """모델별 결과와, AND/OR 조건으로 합친 결과를 돌려준다."""
+    """Return results per model and a combined result using AND/OR."""
     config = config or load_config()
     s_utc, e_utc = to_utc_range(start, end, tz)
     con = sqlite3.connect(db_path)
@@ -57,7 +57,7 @@ def extract(game, start, end, models, mode="or", tz="KST", db_path=DB_PATH, conf
     for name in models:
         cfg = config[name]
         if game not in cfg["games"]:
-            continue  # 이 게임에 적용되지 않는 모델은 건너뛴다
+            continue  # skip models that do not apply to this game
         df = pd.read_sql_query(build_query(name, cfg), con, params=(game, s_utc, e_utc))
         df["detected_at"] = (pd.to_datetime(df["detected_at"]) + timedelta(hours=TZ_OFFSET[tz])).dt.strftime("%Y-%m-%d %H:%M:%S")
         per_model[name] = df
@@ -66,12 +66,12 @@ def extract(game, start, end, models, mode="or", tz="KST", db_path=DB_PATH, conf
     con.close()
 
     combined = combine(per_model, mode)
-    combined = combined.merge(users, on=["game", "user_id"], how="left")  # 사용자 정보 JOIN
+    combined = combined.merge(users, on=["game", "user_id"], how="left")  # join user info
     return per_model, combined
 
 
 def combine(per_model, mode):
-    """AND: 고른 모델 모두에 걸린 사용자 / OR: 하나라도 걸린 사용자."""
+    """AND: users flagged by every selected model / OR: users flagged by at least one."""
     if not per_model:
         return pd.DataFrame(columns=["game", "user_id", "models"])
     hits = pd.concat([df[["game", "user_id", "model"]] for df in per_model.values()]).drop_duplicates()

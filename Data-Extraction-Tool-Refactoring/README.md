@@ -1,21 +1,28 @@
-# 데이터 추출 도구 리팩터링: 하드코딩에서 설정 기반으로
+[English](README.md) | [한국어](README.ko.md)
 
-회사에서 운영팀용 데이터 추출 도구의 구조를 바꾼 방식을, 가짜 데이터로 작게 다시 만든 예제입니다.
-실제 코드와 데이터는 공개할 수 없어서 테이블 구조와 이름은 모두 새로 만들었습니다.
+# Data Extraction Tool Refactoring: From Hard-Coded to Config-Driven
 
-## 어떤 문제였나
+A small rebuild, on synthetic data, of how I restructured an internal data extraction tool at work.
+The real code and data cannot be shared, so every table and name here is made up.
 
-탐지 모델마다 조회 로직이 따로 하드코딩되어 있었습니다.
+## Result
 
-- 모델마다 테이블, 사용자 ID 컬럼 이름, 시간 컬럼 이름, 붙는 컬럼이 다릅니다.
-- 그래서 모델 하나를 넣거나 뺄 때마다 코드 여러 군데에 `if` 분기를 고쳐야 했습니다.
-- 어떤 모델이 어느 게임에 적용되는지도 코드 안에 흩어져 있었습니다.
+- **Adding or removing a model no longer touches the code.** It is one entry in [`models.json`](models.json).
+- **Same output, verified.** A test compares the old and new versions across 56 combinations of game, time zone, AND/OR mode and model selection. All 56 match.
 
-[`before/extract_hardcoded.py`](before/extract_hardcoded.py)가 이 방식을 재현한 코드입니다.
+## The problem
 
-## 어떻게 바꿨나
+Every detection model had its own hard-coded query.
 
-모델별 차이를 [`models.json`](models.json) 한 곳에 모으고, 코드는 그 설정을 읽어서 SQL을 만들게 했습니다.
+- Each model has a different table, user ID column, time column and extra columns.
+- Adding or removing a model meant editing `if` branches in several places.
+- Which model applied to which game was scattered through the code.
+
+[`before/extract_hardcoded.py`](before/extract_hardcoded.py) reproduces that approach.
+
+## The fix
+
+All the differences between models live in one config file, and the code builds the SQL from it.
 
 ```json
 "model_b": {
@@ -38,43 +45,40 @@ def build_query(name, cfg):
     )
 ```
 
-이제 모델을 추가할 때는 `models.json`에 항목 하나만 넣으면 되고, [`extract.py`](extract.py)는 고치지 않습니다.
+[`extract.py`](extract.py) stays the same no matter how many models are added.
 
-## 기능
+## Features
 
-- 게임, 기간, 시간대(KST/UTC), 모델을 골라 추출
-- 모델별 결과와, AND(모두 걸린 사용자) / OR(하나라도 걸린 사용자)로 합친 결과
-- 사용자 정보 테이블 JOIN
-- 결과를 Excel로 저장 (합친 결과 시트 + 모델별 시트)
-- 화면 없이 명령어로 실행 (Headless)
+- Extract by game, date range, time zone (KST/UTC) and model
+- Results per model, plus a combined result: AND (flagged by every selected model) or OR (flagged by at least one)
+- Join with a user info table
+- Save to Excel (one combined sheet and one sheet per model)
+- Runs from the command line without a UI (headless)
 
-## 검증
-
-구조를 바꾼 뒤에도 같은 데이터가 나오는지, 개선 전 코드와 결과를 비교합니다.
-게임 2개 × 시간대 2개 × AND/OR × 모델 조합 7개, 모두 56가지 조건에서 결과가 같은지 확인합니다.
+## Verification
 
 ```bash
 python -m unittest discover tests
 # 56 cases matched
 ```
 
-## 실행
+## How to run
 
 ```bash
 pip install -r requirements.txt
-python make_sample_data.py          # data/sample.db 생성
+python make_sample_data.py          # creates data/sample.db
 python extract.py --game game_a --start 2026-01-05 --end 2026-01-20 \
     --models model_a model_b model_c --mode or --tz KST --out result.xlsx
 ```
 
-## 파일
+## Files
 
-| 파일 | 내용 |
+| File | What it is |
 | --- | --- |
-| `models.json` | 모델별 테이블, 컬럼, 적용 게임 설정 |
-| `extract.py` | 설정 기반 추출 (개선 후) |
-| `before/extract_hardcoded.py` | 모델별 하드코딩 (개선 전, 비교용) |
-| `tests/test_parity.py` | 개선 전후 결과 비교 |
-| `make_sample_data.py` | 가짜 데이터 생성 |
+| `models.json` | Table, columns and games for each model |
+| `extract.py` | Config-driven extraction (after) |
+| `before/extract_hardcoded.py` | Hard-coded extraction (before, for comparison) |
+| `tests/test_parity.py` | Compares before and after |
+| `make_sample_data.py` | Creates the synthetic data |
 
-Python, SQL(SQLite), pandas
+Python, SQL (SQLite), pandas

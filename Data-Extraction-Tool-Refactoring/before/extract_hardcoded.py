@@ -1,8 +1,8 @@
-"""개선 전 방식을 재현한 코드 (비교용).
+"""The "before" version, kept for comparison.
 
-모델마다 if 분기로 SQL 과 후처리가 따로 들어 있다.
-모델 D 를 추가하려면 이 함수 안에 분기를 또 하나 넣어야 하고,
-적용 게임 목록도 코드 안에 흩어져 있다.
+Each model has its own if-branch with its own SQL and post-processing.
+Adding a model D means adding another branch here, and the list of
+games each model applies to is scattered through the code.
 """
 import sqlite3
 from datetime import timedelta

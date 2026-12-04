@@ -1,3 +1,5 @@
+[English](README.md) | [한국어](README.ko.md)
+
 # Superstore: Where Discounts Turn Into Losses (SQL)
 
 A US superstore sold $2.30M over four years (2014–2017) but kept only a 12.5% margin. I used SQL to find where the profit goes.
