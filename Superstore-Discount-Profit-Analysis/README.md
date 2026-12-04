@@ -6,7 +6,7 @@ Do bigger discounts bring in more profit? I expected they might, since deeper di
 
 ## Result
 
-**Orders discounted above 20% are 16% of sales but lose $135K, equal to 47% of the company's total profit.**
+**No. Orders discounted above 20% are 16% of sales but lose $135K. All other orders together earn $422K; these losses bring final profit down to $286K.**
 
 | Discount | Share of sales | Profit | Margin | Lines that lose money |
 |---|---|---|---|---|
