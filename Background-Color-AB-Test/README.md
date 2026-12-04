@@ -43,8 +43,6 @@ Before looking at results, I checked the data for problems.
 
 The group split matters because a split that differs from the intended ratio can point to a bug in how users were assigned.
 
-These checks matter even more here. As shown below, the conversion gap is 2.6 times, which is very large for a background colour change. On a real service, a result like this should first be treated as a possible data or tracking error. The checks above found no such problem in this data.
-
 ### 2. Were the groups split evenly?
 
 If one group happened to get more of a certain kind of user, a difference in results could come from who was in the group rather than from the colour. So I compared the device and region mix of the two groups.
@@ -77,6 +75,8 @@ Average page views and time on site did not differ between groups (t-test), so t
 | Purchase conversion | 5.4% | 14.1% |
 
 Unlike time on site and page views, purchase conversion differed a lot. A two-proportion test (`prop.test`) gives a difference of 8.7 pp with a 95% confidence interval of 7.0 to 10.3 pp (p < 2.2e-16). Even the low end of that interval is a large lift over the 5.4% baseline.
+
+A 2.6-times lift is very large for a background colour change. On a real service it would first call for a check for data or tracking errors; since the data checks in section 1 found no problems, a data error is unlikely here.
 
 ![Purchase conversion by group](assets/conversion_rate_by_group.png)
 
