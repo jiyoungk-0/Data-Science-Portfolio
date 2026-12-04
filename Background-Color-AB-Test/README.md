@@ -141,7 +141,7 @@ B converts about 2–3 times as often in every band. In a logistic regression th
 - The data defines conversion as a desired action such as a purchase or sign-up; this analysis reads it as a purchase.
 - The only user behaviour in the data is page views, time on site and conversion. Order value, repeat purchases and acquisition channel are not included.
 - The data was generated with NumPy random sampling, so the lack of any link between page views or time on site and conversion may simply come from each value being generated separately. It should not be read as a real user behaviour pattern.
-- A 2.6-times lift from a background colour alone is rarely seen on real services. On a real store the effect would most likely be much smaller.
+- A 2.6-times lift from a background colour alone is rarely seen on real services. With real data the effect would most likely be much smaller.
 - Several tests were run (by device, region and band), so some could be significant by chance. All of them point the same way by a wide margin, so the conclusion does not change.
 
 ## How to run
