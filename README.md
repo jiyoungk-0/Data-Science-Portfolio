@@ -7,7 +7,7 @@ Projects in SQL, Python and R. Each project README starts with the question and 
 | Project | Description | Tools |
 |---|---|---|
 | [Data Extraction Tool Refactoring](Data-Extraction-Tool-Refactoring) | Restructures an extraction tool with hard-coded, per-model queries so new models are added through a config file | Python, SQL |
-| [Superstore Discount and Profitability Analysis](Superstore-Discount-Profit-Analysis) | Analyzes how profit changes with discount level in four years of retail sales data | SQL, Looker Studio |
+| [Superstore Discount and Profitability Analysis](Superstore-Discount-Profit-Analysis) | Analyzes how profit changes with discount level in retail sales data | SQL, Looker Studio |
 | [Website Background Colour A/B Test](Background-Color-AB-Test) | Tests whether a black website background converts better than a white one | R |
 
 ## Tools
