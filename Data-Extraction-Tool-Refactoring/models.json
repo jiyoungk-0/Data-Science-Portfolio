@@ -1,0 +1,23 @@
+{
+  "model_a": {
+    "table": "model_a_result",
+    "user_col": "user_id",
+    "time_col": "detected_at_utc",
+    "extra_cols": ["score"],
+    "games": ["game_a", "game_b"]
+  },
+  "model_b": {
+    "table": "model_b_result",
+    "user_col": "uid",
+    "time_col": "event_time_utc",
+    "extra_cols": ["rule_id"],
+    "games": ["game_a", "game_b"]
+  },
+  "model_c": {
+    "table": "model_c_result",
+    "user_col": "user_id",
+    "time_col": "detected_at_utc",
+    "extra_cols": ["cluster", "score"],
+    "games": ["game_a"]
+  }
+}
