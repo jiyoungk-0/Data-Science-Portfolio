@@ -4,7 +4,7 @@
 
 ## Summary
 
-Tested whether changing an online store's background from white to black changes how customers behave. The dataset's original question was "do people stay longer and view more pages with a black background?"
+Tested whether changing an online store's background from white to black changes how users behave. The dataset's original question was "do people stay longer and view more pages with a black background?"
 
 - Contrary to that hypothesis, page views and time on site were the same in both groups.
 - Instead, purchase conversion rose from **5.4% to 14.1%** (+8.7 pp, statistically significant), on desktop and mobile and in every region.
@@ -31,9 +31,23 @@ According to the dataset description, it is synthetic data generated with NumPy 
 
 ## Analysis
 
-### 1. Were the groups split evenly?
+### 1. Data checks
 
-If one group happened to get more of a certain kind of shopper, a difference in conversion could come from who was in the group rather than from the colour. So I first compared the device and region mix of the two groups.
+Before looking at results, I checked the data for problems.
+
+| Check | Result |
+|---|---|
+| Duplicate user IDs | None (all 5,000 are unique) |
+| Missing values | None |
+| Group split | A 2,519 / B 2,481, consistent with 50:50 (p = 0.59) |
+
+The group split matters because a split that differs from the intended ratio can point to a bug in how users were assigned.
+
+These checks matter even more here. As shown below, the conversion gap is 2.6 times, which is very large for a background colour change. On a real service, a result like this should first be treated as a possible data or tracking error. The checks above found no such problem in this data.
+
+### 2. Were the groups split evenly?
+
+If one group happened to get more of a certain kind of user, a difference in results could come from who was in the group rather than from the colour. So I compared the device and region mix of the two groups.
 
 | | A | B |
 |---|---|---|
@@ -45,11 +59,28 @@ If one group happened to get more of a certain kind of shopper, a difference in 
 
 The groups are similar. The mobile share differs by about 3 pp, but as the device results below show, B converts about equally better on desktop and on mobile separately, so this does not change the conclusion.
 
-### 2. Purchase conversion and significance
+### 3. The original question: did people stay longer and view more?
 
-A two-proportion test (`prop.test`) gives a difference of 8.7 pp with a 95% confidence interval of 7.0 to 10.3 pp. Even the low end of that interval is a large lift over the 5.4% baseline.
+| | A | B | Difference |
+|---|---|---|---|
+| Avg page views | 7.6 | 7.5 | Not significant (p = 0.44) |
+| Avg time on site (s) | 242 | 243 | Not significant (p = 0.64) |
 
-### 3. By device
+Average page views and time on site did not differ between groups (t-test), so the original hypothesis, "a black background makes people stay longer and view more", is not supported.
+
+### 4. Purchase conversion
+
+| | A (white) | B (black) |
+|---|---|---|
+| Users | 2,519 | 2,481 |
+| Purchases | 136 | 349 |
+| Purchase conversion | 5.4% | 14.1% |
+
+Unlike time on site and page views, purchase conversion differed a lot. A two-proportion test (`prop.test`) gives a difference of 8.7 pp with a 95% confidence interval of 7.0 to 10.3 pp (p < 2.2e-16). Even the low end of that interval is a large lift over the 5.4% baseline.
+
+![Purchase conversion by group](assets/conversion_rate_by_group.png)
+
+### 5. By device
 
 | Device | A | B | Lift |
 |---|---|---|---|
@@ -58,7 +89,7 @@ A two-proportion test (`prop.test`) gives a difference of 8.7 pp with a 95% conf
 
 Mobile shows a slightly larger lift, but a logistic regression with a `Group × Device` interaction finds no significant difference between devices (p = 0.32). The fair reading is that the black background works about equally well on both.
 
-### 4. By region
+### 6. By region
 
 | Region | A | B | Lift |
 |---|---|---|---|
@@ -69,18 +100,9 @@ Mobile shows a slightly larger lift, but a logistic regression with a `Group × 
 
 B converts better in every region.
 
-### 5. The original question: did people stay longer and view more?
+### 7. With the same page views and time on site, did B still convert more?
 
-The dataset's original question was whether a black background increases time on site and page views.
-
-| | A | B | Difference |
-|---|---|---|---|
-| Avg page views | 7.6 | 7.5 | Not significant (p = 0.44) |
-| Avg time on site (s) | 242 | 243 | Not significant (p = 0.64) |
-
-Average page views and time on site did not differ between groups (t-test), so the original hypothesis, "a black background makes people stay longer and view more", is not supported.
-
-Equal averages can still hide different mixes. If group B had both more heavy browsers and more light browsers, the averages could match while the heavy browsers pushed conversion up. To check that the conversion gap really comes from the background colour, I split page views and time on site into four bands of roughly equal size and compared the two groups within each band.
+Section 3 showed equal averages, but equal averages can still hide different mixes. If group B had both more heavy browsers and more light browsers, the averages could match while the heavy browsers pushed conversion up. To check that the conversion gap really comes from the background colour, I split page views and time on site into four bands of roughly equal size and compared the two groups within each band.
 
 | Page views | A | B |
 |---|---|---|
@@ -100,34 +122,27 @@ B converts about 2–3 times as often in every band. In a logistic regression th
 
 ## Result and recommendation
 
-| | A (white) | B (black) |
-|---|---|---|
-| Shoppers | 2,519 | 2,481 |
-| Purchases | 136 | 349 |
-| Purchase conversion | 5.4% | 14.1% |
-
 - The black background raised purchase conversion by **8.7 percentage points** (95% CI: 7.0 to 10.3 pp), about **2.6 times** the white version.
-- That is about **870 more purchases per 10,000 visitors**.
+- That is about **870 more purchases per 10,000 users**.
 - The effect pointed the same way for every device and region.
-- Among people with similar page views and time on site, B still converted more.
+- Page views and time on site did not rise, and among people with similar page views and time on site, B still converted more.
 
-**Recommendation:** on purchase conversion, the black background wins. But the only customer behaviour this data shows is page views, time on site and conversion, which is not enough on its own to redesign the site. These would make the decision clearer:
+**Recommendation:** on purchase conversion, the black background wins. But the only user behaviour this data shows is page views, time on site and conversion, which is not enough on its own to redesign the site. These would make the decision clearer:
 
 - **Average order value:** more purchases with smaller baskets could leave revenue flat.
 - **Repeat purchase rate (retention):** whether first-time buyers come back shows the long-term effect.
 - **Cart abandonment rate:** whether fewer people leave items in the cart shows which step of the funnel the colour affects.
-- **By acquisition channel:** whether the effect differs for shoppers from ads, search or social shows where marketing spend works best.
-- **New vs returning customers:** whether the effect holds for existing customers as well as first-time visitors.
+- **By acquisition channel:** whether the effect differs for users from ads, search or social shows where marketing spend works best.
+- **New vs returning users:** whether the effect holds for existing users as well as first-time visitors.
 - **Timing and test length:** whether the effect only appeared in a particular period, such as a sale season, or was a short-lived novelty, needs data over a longer period.
-
-![Purchase conversion by group](assets/conversion_rate_by_group.png)
 
 ## Limitations
 
 - The data defines conversion as a desired action such as a purchase or sign-up; this analysis reads it as a purchase.
-- The only customer behaviour in the data is page views, time on site and conversion. Order value, repeat purchases and acquisition channel are not included.
-- The data was generated with NumPy random sampling, so the lack of any link between page views or time on site and conversion may simply come from each value being generated separately. It should not be read as a real customer behaviour pattern.
-- The size of the effect may differ on a real store.
+- The only user behaviour in the data is page views, time on site and conversion. Order value, repeat purchases and acquisition channel are not included.
+- The data was generated with NumPy random sampling, so the lack of any link between page views or time on site and conversion may simply come from each value being generated separately. It should not be read as a real user behaviour pattern.
+- A 2.6-times lift from a background colour alone is rarely seen on real services. On a real store the effect would most likely be much smaller.
+- Several tests were run (by device, region and band), so some could be significant by chance. All of them point the same way by a wide margin, so the conclusion does not change.
 
 ## How to run
 

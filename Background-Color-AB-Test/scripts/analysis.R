@@ -11,6 +11,13 @@ suppressPackageStartupMessages({
 ab <- read.csv("data/ab_testing.csv", check.names = TRUE) %>%
   mutate(Converted = as.integer(Conversion == "Yes"))
 
+# 0. Data checks -------------------------------------------------------------
+cat(sprintf("Rows: %d, unique user IDs: %d\n", nrow(ab), length(unique(ab$User.ID))))
+cat(sprintf("Missing values: %d\n", sum(is.na(ab))))
+print(table(ab$Group))
+# Sample ratio check: is the A/B split consistent with 50:50?
+cat(sprintf("Group split vs 50:50 p = %.2f\n", chisq.test(table(ab$Group))$p.value))
+
 # 1. Conversion rate by group ----------------------------------------------
 by_group <- ab %>%
   group_by(Group) %>%
