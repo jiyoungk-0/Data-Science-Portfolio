@@ -1,6 +1,6 @@
 [English](README.md) | [한국어](README.ko.md)
 
-# Data Extraction Tool Refactoring: From Hard-Coded to Config-Driven
+# Data Extraction Tool Restructuring
 
 ## Summary
 
