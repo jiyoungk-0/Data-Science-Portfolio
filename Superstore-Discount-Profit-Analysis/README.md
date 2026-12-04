@@ -2,33 +2,16 @@
 
 # Superstore Discount and Profitability Analysis
 
-## Purpose
+## Summary
 
-To check whether bigger discounts bring more profit. The starting hypothesis was that deeper discounts drive more sales and therefore more profit. I analyzed how profit changes with discount level using SQL on a US superstore's sales data.
+Checked whether bigger discounts bring more profit, starting from the hypothesis that deeper discounts drive more sales and therefore more profit.
 
-## Result
+- The opposite: orders discounted above 20% lose **$135K**, cutting profit from $422K to $286K.
+- Recommendation: cap discounts at 20%, starting with Tables and the Central region.
 
-**The opposite of the hypothesis. Orders discounted above 20% are 16% of sales but lose $135K. All other orders together earn $422K; these losses bring final profit down to $286K.**
+## Data
 
-| Discount | Share of sales | Profit | Margin | Lines that lose money |
-|---|---|---|---|---|
-| 0% | 47.4% | $320,988 | 29.5% | 0% |
-| 1–20% | 36.9% | $100,785 | 11.9% | 14% |
-| 21–40% | 10.2% | −$35,817 | −15.3% | 90% |
-| Over 40% | 5.6% | −$99,559 | −77.4% | 100% |
-
-The line is sharp: up to 20% discount, orders still make money. Above 20%, nine out of ten order lines lose money, and above 40%, every single one does.
-
-**Recommendation:** cap discounts at 20%, starting with the places where deep discounts are concentrated:
-
-- **Tables** (−$17,725, average discount 26%) and **Bookcases** (−$3,473, 21%) are the only large sub-categories that lose money overall.
-- **Central region** has the highest average discount (24%) and the lowest margin (7.9%). Texas (−$25,729) and Illinois (−$12,608) are the largest loss-making states there, with average discounts of 37–39%.
-- The single largest loss is the Cubify CubeX 3D printer, sold at an average 53% discount (−$8,880).
-
-## Other findings
-
-- **Growth:** sales grew 29.5% in 2016 and 20.4% in 2017, and profit rose every year, from $49,544 to $93,439.
-- **Shipping:** margins are almost the same across shipping modes (12.1–13.9%). Shipping choice is not where profit is lost, so the earlier idea of dropping Same Day shipping is not supported by the data.
+[Sample Superstore dataset](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) (Kaggle). 9,994 order lines, 5,009 orders, January 2014 to December 2017.
 
 ## Queries
 
@@ -67,6 +50,35 @@ ORDER BY discount_band;
 
 Full output of every query: [`results.md`](results.md)
 
+## Result and recommendation
+
+**The opposite of the hypothesis. Orders discounted above 20% are 16% of sales but lose $135K. All other orders together earn $422K; these losses bring final profit down to $286K.**
+
+| Discount | Share of sales | Profit | Margin | Lines that lose money |
+|---|---|---|---|---|
+| 0% | 47.4% | $320,988 | 29.5% | 0% |
+| 1–20% | 36.9% | $100,785 | 11.9% | 14% |
+| 21–40% | 10.2% | −$35,817 | −15.3% | 90% |
+| Over 40% | 5.6% | −$99,559 | −77.4% | 100% |
+
+The line is sharp: up to 20% discount, orders still make money. Above 20%, nine out of ten order lines lose money, and above 40%, every single one does.
+
+**Recommendation:** cap discounts at 20%, starting with the places where deep discounts are concentrated:
+
+- **Tables** (−$17,725, average discount 26%) and **Bookcases** (−$3,473, 21%) are the only large sub-categories that lose money overall.
+- **Central region** has the highest average discount (24%) and the lowest margin (7.9%). Texas (−$25,729) and Illinois (−$12,608) are the largest loss-making states there, with average discounts of 37–39%.
+- The single largest loss is the Cubify CubeX 3D printer, sold at an average 53% discount (−$8,880).
+
+### Other findings
+
+- **Growth:** sales grew 29.5% in 2016 and 20.4% in 2017, and profit rose every year, from $49,544 to $93,439.
+- **Shipping:** margins are almost the same across shipping modes (12.1–13.9%). Shipping choice is not where profit is lost, so the earlier idea of dropping Same Day shipping is not supported by the data.
+
+## Limitations
+
+- The data shows that deep discounts lose money, not why they were given. Some may have been used to clear old stock, so the 20% cap should be tested before it becomes a rule.
+- Profit here is per order line and does not include later effects, such as whether a discounted first order brought a customer back.
+
 ## How to run
 
 ```bash
@@ -81,12 +93,3 @@ The script loads the CSV into an in-memory SQLite table called `orders`, runs ev
 I also built an interactive dashboard in Google Looker Studio on the same data: [Superstore Dashboard](https://lookerstudio.google.com/reporting/419d9461-5c52-4128-b320-9c12e1414a10)
 
 ![Dashboard overview](assets/Superstore_Performance_Dashboard-images-0.jpg)
-
-## Data
-
-[Sample Superstore dataset](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) (Kaggle). 9,994 order lines, 5,009 orders, January 2014 to December 2017.
-
-## Limitations
-
-- The data shows that deep discounts lose money, not why they were given. Some may have been used to clear old stock, so the 20% cap should be tested before it becomes a rule.
-- Profit here is per order line and does not include later effects, such as whether a discounted first order brought a customer back.

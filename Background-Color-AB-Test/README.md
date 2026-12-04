@@ -2,26 +2,12 @@
 
 # Website Background Colour A/B Test
 
-## Purpose
+## Summary
 
-To test, with an A/B test, whether changing a website's background from white to black changes the conversion rate.
+Tested whether changing a website's background from white to black changes the conversion rate.
 
-## Result
-
-| | A (white) | B (black) |
-|---|---|---|
-| Users | 2,519 | 2,481 |
-| Conversions | 136 | 349 |
-| Conversion rate | 5.4% | 14.1% |
-
-- The black background raised the conversion rate by **8.7 percentage points** (95% CI: 7.0 to 10.3 pp), about **2.6 times** the white version.
-- The difference is statistically significant (two-proportion test, p < 2.2e-16).
-- In practical terms: about **870 more conversions per 10,000 visitors**.
-- The effect held in every segment checked: desktop and mobile, and all four UK regions.
-
-**Recommendation:** the black background is worth rolling out, but this dataset is synthetic, so the next step is to confirm the result with a real test on live traffic before a full release.
-
-![Conversion rate by group](assets/bargraph.png)
+- The black background raised conversion from **5.4% to 14.1%** (+8.7 pp, statistically significant).
+- The effect held on desktop and mobile and in every region.
 
 ## Data
 
@@ -77,6 +63,23 @@ Mobile shows a slightly larger lift, but a logistic regression with a `Group × 
 
 B converts better in every region.
 
+## Result and recommendation
+
+| | A (white) | B (black) |
+|---|---|---|
+| Users | 2,519 | 2,481 |
+| Conversions | 136 | 349 |
+| Conversion rate | 5.4% | 14.1% |
+
+- The black background raised the conversion rate by **8.7 percentage points** (95% CI: 7.0 to 10.3 pp), about **2.6 times** the white version.
+- The difference is statistically significant (two-proportion test, p < 2.2e-16).
+- In practical terms: about **870 more conversions per 10,000 visitors**.
+- The effect held in every segment checked: desktop and mobile, and all four UK regions.
+
+**Recommendation:** the black background is worth rolling out, but this dataset is synthetic, so the next step is to confirm the result with a real test on live traffic before a full release.
+
+![Conversion rate by group](assets/conversion_rate_by_group.png)
+
 ## Limitations
 
 - The data is synthetic, so the size of the effect is likely larger than a real design change would produce.
@@ -89,4 +92,4 @@ B converts better in every region.
 Rscript scripts/analysis.R
 ```
 
-The script prints every number above and saves the chart to `assets/bargraph.png`.
+The script prints every number above and saves the chart to `assets/conversion_rate_by_group.png`.

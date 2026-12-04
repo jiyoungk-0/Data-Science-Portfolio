@@ -2,16 +2,11 @@
 
 # Data Extraction Tool Refactoring: From Hard-Coded to Config-Driven
 
-## Purpose
+## Summary
 
-To restructure a data extraction tool with hard-coded, per-model queries so that new models are picked up without code changes.
+Restructured a data extraction tool with hard-coded, per-model queries so that new models are picked up without code changes.
 
 This is a small rebuild, on synthetic data, of work I did on an internal tool. The real code and data cannot be shared, so every table and name here is made up.
-
-## Result
-
-- **Adding or removing a model no longer touches the code.** It is one entry in [`models.json`](models.json).
-- **Same output, verified.** A test compares the old and new versions across 56 combinations of game, time zone, AND/OR mode and model selection. All 56 match.
 
 ## The problem
 
@@ -58,7 +53,12 @@ def build_query(name, cfg):
 - Save to Excel (one combined sheet and one sheet per model)
 - Runs from the command line without a UI (headless)
 
-## Verification
+## Result
+
+- **Adding or removing a model no longer touches the code.** It is one entry in [`models.json`](models.json).
+- **Same output, verified.** A test compares the old and new versions across 56 combinations of game, time zone, AND/OR mode and model selection. All 56 match.
+
+Run the test:
 
 ```bash
 python -m unittest discover tests
