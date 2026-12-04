@@ -16,7 +16,8 @@ This is a small rebuild, on synthetic data, of work I did on an internal tool. T
 
 Every detection model had its own hard-coded query.
 
-- Each model has a different table, user ID column, time column and extra columns.
+- Each model has a different table, user ID column and time column.
+- Each model adds a different set of extra columns.
 - Adding or removing a model meant editing `if` branches in several places.
 - Which model applied to which game was scattered through the code.
 
