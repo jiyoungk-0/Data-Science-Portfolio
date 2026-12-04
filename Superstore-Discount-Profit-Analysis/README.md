@@ -15,21 +15,7 @@ Checked whether bigger discounts bring more profit, starting from the hypothesis
 
 ## Queries
 
-All analysis is in plain SQL, run on SQLite. Each file answers one question.
-
-| File | Question |
-|---|---|
-| [`01_overview.sql`](sql/01_overview.sql) | How big is the business? |
-| [`02_yearly_trend.sql`](sql/02_yearly_trend.sql) | How did sales and profit change by year? (window function `LAG`) |
-| [`03_discount_bands.sql`](sql/03_discount_bands.sql) | At what discount level do orders start losing money? |
-| [`04_high_discount_impact.sql`](sql/04_high_discount_impact.sql) | How much do deep discounts cost in total? |
-| [`05_subcategory_margin.sql`](sql/05_subcategory_margin.sql) | Which sub-categories lose money? |
-| [`06_state_losses.sql`](sql/06_state_losses.sql) | Which states lose the most? |
-| [`07_region.sql`](sql/07_region.sql) | How do regions compare on margin and discount? |
-| [`08_ship_mode.sql`](sql/08_ship_mode.sql) | Does shipping mode affect margin? |
-| [`09_top_loss_products.sql`](sql/09_top_loss_products.sql) | Which products lose the most? |
-
-Example, the main query:
+The analysis is nine queries in the [`sql/`](sql) folder, run on SQLite. The main one is [`03_discount_bands.sql`](sql/03_discount_bands.sql), which computes profit by discount band; full output of every query is in [`results.md`](results.md).
 
 ```sql
 SELECT
@@ -47,8 +33,6 @@ FROM orders
 GROUP BY discount_band
 ORDER BY discount_band;
 ```
-
-Full output of every query: [`results.md`](results.md)
 
 ## Result and recommendation
 

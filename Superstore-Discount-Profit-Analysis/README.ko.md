@@ -15,21 +15,24 @@
 
 ## 쿼리
 
-모든 분석은 SQL로 했고 SQLite에서 실행했습니다. 파일 하나가 질문 하나에 답합니다.
+분석은 [`sql/`](sql) 폴더의 쿼리 9개로 했습니다(SQLite). 핵심은 할인율 구간별 이익을 계산한 [`03_discount_bands.sql`](sql/03_discount_bands.sql)이고, 모든 쿼리의 결과는 [`results.md`](results.md)에 있습니다.
 
-| 파일 | 질문 |
-|---|---|
-| [`01_overview.sql`](sql/01_overview.sql) | 사업 규모는? |
-| [`02_yearly_trend.sql`](sql/02_yearly_trend.sql) | 연도별 매출과 이익은 어떻게 변했나? (윈도우 함수 `LAG`) |
-| [`03_discount_bands.sql`](sql/03_discount_bands.sql) | 할인율이 어디를 넘으면 손실이 나나? |
-| [`04_high_discount_impact.sql`](sql/04_high_discount_impact.sql) | 큰 할인으로 잃는 금액은 모두 얼마인가? |
-| [`05_subcategory_margin.sql`](sql/05_subcategory_margin.sql) | 손실이 나는 하위 카테고리는? |
-| [`06_state_losses.sql`](sql/06_state_losses.sql) | 손실이 가장 큰 주는? |
-| [`07_region.sql`](sql/07_region.sql) | 지역별 이익률과 할인율은? |
-| [`08_ship_mode.sql`](sql/08_ship_mode.sql) | 배송 방식이 이익률에 영향을 주나? |
-| [`09_top_loss_products.sql`](sql/09_top_loss_products.sql) | 손실이 가장 큰 제품은? |
-
-핵심 쿼리 예시는 [영문 README](README.md#queries)에 있고, 모든 쿼리의 결과는 [`results.md`](results.md)에 있습니다.
+```sql
+SELECT
+    CASE
+        WHEN discount = 0    THEN '1) 0%'
+        WHEN discount <= 0.2 THEN '2) 1-20%'
+        WHEN discount <= 0.4 THEN '3) 21-40%'
+        ELSE                      '4) over 40%'
+    END                                                           AS discount_band,
+    ROUND(SUM(sales), 0)                                          AS sales,
+    ROUND(SUM(profit), 0)                                         AS profit,
+    ROUND(100.0 * SUM(profit) / SUM(sales), 1)                    AS margin_pct,
+    ROUND(100.0 * AVG(CASE WHEN profit < 0 THEN 1 ELSE 0 END), 1) AS loss_line_pct
+FROM orders
+GROUP BY discount_band
+ORDER BY discount_band;
+```
 
 ## 결과 및 제안
 
