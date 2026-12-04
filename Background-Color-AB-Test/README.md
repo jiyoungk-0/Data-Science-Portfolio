@@ -1,63 +1,86 @@
-# Analysis of Background Colour Impact on User Conversion
+# Website Background Colour A/B Test
 
-### **🔍 Project Overview**
-This project analyzes the effect of changing a website’s background colour from white to black on user engagement, specifically focusing on conversion rates. By conducting an A/B test with two groups exposed to different background colours, we aim to determine if the design change significantly affects user behaviour and conversion performance.
+Does switching a website's background from white to black change how many visitors convert?
 
-### **💡 Why This Project**
-In digital products, visual design changes can heavily influence user actions such as conversions. This experiment tests a simple but impactful UI modification to verify if altering the background colour improves conversion rates, helping guide data-driven UX design decisions.
+## Result
 
-### **🧩 Scope**
+| | A (white) | B (black) |
+|---|---|---|
+| Users | 2,519 | 2,481 |
+| Conversions | 136 | 349 |
+| Conversion rate | 5.4% | 14.1% |
 
-- Group A: Control group with white background
+- The black background raised the conversion rate by **8.7 percentage points** (95% CI: 7.0 to 10.3 pp), about **2.6 times** the white version.
+- The difference is statistically significant (two-proportion test, p < 2.2e-16).
+- In practical terms: about **870 more conversions per 10,000 visitors**.
+- The effect held in every segment checked: desktop and mobile, and all four UK regions.
 
-- Group B: Variant group with black background
+**Recommendation:** the black background is worth rolling out, but this dataset is synthetic, so the next step is to confirm the result with a real test on live traffic before a full release.
 
-- Analyze conversion rates, device-specific effects, and relationship with session metrics
+![Conversion rate by group](assets/bargraph.png)
 
-- Statistical significance testing and data visualization
+## Data
 
-### **📊 Data Analysis**
+[AB Testing Practice](https://www.kaggle.com/datasets/adarsh0806/ab-testing-practice) (Kaggle, 2024). Synthetic data, 5,000 users.
 
-#### 1. Conversion Rate Comparison
+| Column | Description |
+|---|---|
+| `User ID` | Unique user ID |
+| `Group` | A: white background (control) / B: black background (variant) |
+| `Page Views` | Pages viewed in the session |
+| `Time Spent` | Seconds on the site |
+| `Conversion` | Converted or not (Yes/No) |
+| `Device` | Mobile / Desktop |
+| `Location` | UK region (England, Scotland, Wales, Northern Ireland) |
 
-![bargraph](https://github.com/jiyoungk-0/Data-Science-Portfolio/blob/458a711d90aac8782e056d5a807a875f6f8db863/Background-Color-AB-Test/assets/bargraph.png)
+## Analysis
 
-- Group A (white): 5.4% conversion rate
+### 1. Were the two groups comparable?
 
-- Group B (black): 14.1% conversion rate, ~2.6x higher
+Before comparing results, I checked that the groups looked alike on things the background colour should not affect.
 
-#### 2. Statistical Testing
+| | A | B |
+|---|---|---|
+| Mobile share | 50.6% | 47.8% |
+| Avg page views | 7.6 | 7.5 |
+| Avg time spent (s) | 242 | 243 |
 
-- Proportion test confirms conversion rate difference is statistically significant (p < 2.2e-16)
+The groups are well balanced, so the difference in conversion can be attributed to the background colour.
 
-#### 3. Device-Specific Results
+### 2. Conversion rate and significance
 
-- Both desktop and mobile users showed higher conversion rates in Group B
+A two-proportion test (`prop.test`) gives a difference of 8.7 pp with a 95% confidence interval of 7.0 to 10.3 pp. Even the low end of that interval is a large lift over the 5.4% baseline.
 
-- Mobile conversion uplift was particularly notable
+### 3. By device
 
-#### 4. Correlation Analysis
+| Device | A | B | Lift |
+|---|---|---|---|
+| Desktop | 5.9% | 13.9% | +8.0 pp |
+| Mobile | 4.9% | 14.2% | +9.3 pp |
 
-- Time spent on site and page views had negligible correlation with conversion
+Mobile shows a slightly larger lift, but a logistic regression with a `Group × Device` interaction finds no significant difference between devices (p = 0.32). The fair reading is that the black background works about equally well on both.
 
-- Suggests visual design had more direct impact than session length or browsing depth
+### 4. By region
 
-### **🔍 Key Insights**
+| Region | A | B | Lift |
+|---|---|---|---|
+| England | 6.9% | 14.7% | +7.8 pp |
+| Northern Ireland | 5.1% | 11.5% | +6.4 pp |
+| Scotland | 4.9% | 15.1% | +10.1 pp |
+| Wales | 4.8% | 15.1% | +10.3 pp |
 
-- Changing the background colour to black significantly increases user conversions.
+B converts better in every region.
 
-- The effect is consistent across devices, with stronger uplift on mobile users.
+## Limitations
 
-- Time spent and page views do not predict conversion, highlighting the importance of UI design elements.
+- The data is synthetic, so the size of the effect is likely larger than a real design change would produce.
+- Only conversion is measured. A real test should also watch for side effects such as readability complaints or bounce rate.
 
-### **📂 Data Source & Preparation**
+## How to run
 
-- Synthetic dataset simulating user sessions with relevant features like user ID, group assignment, device type, location, session duration, and conversion flag.
+```bash
+# from this folder; needs R with dplyr, tidyr, ggplot2, scales
+Rscript scripts/analysis.R
+```
 
-- Data cleaning involved flagging conversion as binary for analysis and grouping users by experimental condition.
-
-### **📝 Project Summary**
-This project demonstrates how a simple UI change—background colour adjustment—can significantly impact key user engagement metrics. The A/B test setup, coupled with statistical validation and visualization, supports confident decision-making to implement the black background design. Additional experiments are suggested to explore location-based effects and other UI element optimizations.
-
-### **🚀 Project Conclusion**
-The black background design clearly outperforms the white background in driving conversions. This insight can guide UI/UX teams toward data-backed design improvements. Further testing is recommended before full deployment, especially considering the synthetic nature of the dataset.
+The script prints every number above and saves the chart to `assets/bargraph.png`.

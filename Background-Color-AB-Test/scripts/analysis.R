@@ -1,0 +1,76 @@
+# Background colour A/B test: white (A) vs black (B)
+# Run from the project folder:  Rscript scripts/analysis.R
+
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(ggplot2)
+  library(scales)
+  library(tidyr)
+})
+
+ab <- read.csv("data/ab_testing.csv", check.names = TRUE) %>%
+  mutate(Converted = as.integer(Conversion == "Yes"))
+
+# 1. Conversion rate by group ----------------------------------------------
+by_group <- ab %>%
+  group_by(Group) %>%
+  summarise(Users = n(), Conversions = sum(Converted), Rate = mean(Converted), .groups = "drop")
+print(by_group)
+
+# 2. Significance test and effect size --------------------------------------
+# prop.test compares the first group with the second, so put B first
+# to get the difference as B - A.
+b <- by_group %>% filter(Group == "B")
+a <- by_group %>% filter(Group == "A")
+test <- prop.test(c(b$Conversions, a$Conversions), c(b$Users, a$Users), correct = FALSE)
+print(test)
+
+lift_pp  <- (b$Rate - a$Rate) * 100
+lift_rel <- b$Rate / a$Rate
+ci_pp    <- test$conf.int * 100
+cat(sprintf("\nAbsolute lift: %.1f pp (95%% CI %.1f to %.1f pp)\n", lift_pp, ci_pp[1], ci_pp[2]))
+cat(sprintf("Relative lift: %.2fx\n", lift_rel))
+cat(sprintf("Extra conversions per 10,000 visitors: about %.0f\n", lift_pp * 100))
+
+# 3. Bar chart --------------------------------------------------------------
+dir.create("assets", showWarnings = FALSE)
+p <- ggplot(by_group, aes(x = Group, y = Rate, fill = Group)) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = percent(Rate, accuracy = 0.1)), vjust = -0.5, size = 4) +
+  scale_fill_manual(values = c(A = "#B8C2D1", B = "#1F2733"), guide = "none") +
+  scale_y_continuous(labels = percent, limits = c(0, 0.2)) +
+  scale_x_discrete(labels = c(A = "A (white)", B = "B (black)")) +
+  labs(title = "Conversion rate by group", x = NULL, y = "Conversion rate") +
+  theme_minimal()
+ggsave("assets/bargraph.png", p, width = 5, height = 4, dpi = 150)
+
+# 4. By device: is the effect the same on desktop and mobile? ---------------
+by_device <- ab %>%
+  group_by(Device, Group) %>%
+  summarise(Users = n(), Conversions = sum(Converted), Rate = mean(Converted), .groups = "drop")
+print(by_device)
+
+device_lift <- by_device %>%
+  group_by(Device) %>%
+  summarise(Lift_pp = (Rate[Group == "B"] - Rate[Group == "A"]) * 100, .groups = "drop")
+print(device_lift)
+
+# Interaction test: does the B effect differ by device?
+m <- glm(Converted ~ Group * Device, data = ab, family = binomial)
+print(summary(m)$coefficients)
+
+# 5. By location -------------------------------------------------------------
+by_location <- ab %>%
+  group_by(Location, Group) %>%
+  summarise(Users = n(), Rate = mean(Converted), .groups = "drop") %>%
+  pivot_wider(names_from = Group, values_from = c(Users, Rate)) %>%
+  mutate(Lift_pp = (Rate_B - Rate_A) * 100)
+print(by_location)
+
+# 6. Were the groups comparable? (sanity check) ------------------------------
+balance <- ab %>%
+  group_by(Group) %>%
+  summarise(Mobile_share = mean(Device == "Mobile"),
+            Avg_page_views = mean(Page.Views),
+            Avg_time_spent = mean(Time.Spent), .groups = "drop")
+print(balance)
