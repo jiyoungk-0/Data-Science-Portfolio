@@ -56,7 +56,7 @@ The line is sharp: up to 20% discount, orders still make money. Above 20%, nine 
 ### Other findings
 
 - **Growth:** sales grew 29.5% in 2016 and 20.4% in 2017, and profit rose every year, from $49,544 to $93,439.
-- **Shipping:** margins are almost the same across shipping modes (12.1–13.9%). Shipping choice is not where profit is lost, so the earlier idea of dropping Same Day shipping is not supported by the data.
+- **Shipping:** margins by shipping mode are 12.1–13.9%, close to the overall 12.5%, so margin does not change much with shipping mode. The data has no separate shipping cost, so the cost of shipping itself cannot be checked.
 
 ## Limitations
 
