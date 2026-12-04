@@ -50,14 +50,6 @@ def build_query(name, cfg):
 
 [`extract.py`](extract.py) stays the same no matter how many models are added.
 
-## Features
-
-- Extract by game, date range, time zone (KST/UTC) and model
-- Results per model, plus a combined result: AND (flagged by every selected model) or OR (flagged by at least one)
-- Join with a user info table
-- Save to Excel (one combined sheet and one sheet per model)
-- Runs from the command line without a UI (headless)
-
 ## Result
 
 - **Adding or removing a model no longer touches the code.** It is one entry in [`models.json`](models.json).
